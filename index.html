@@ -36,16 +36,32 @@ table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{t
 </section>
 
 <section id="areaProfessor" class="panel hidden">
-<h1>Área do professor</h1><p class="intro">Acesse com a conta Google institucional cadastrada pela gestão. Você verá somente as turmas e componentes atribuídos a você.</p>
-<div id="profStatus" class="notice info" style="display:block">Verificando sua identificação...</div>
+<h1>Área do professor</h1><p class="intro">Acesse com o e-mail institucional e a senha cadastrada pela gestão. Você verá somente as turmas e componentes atribuídos a você.</p>
+
+<div id="profLoginWrap">
+  <form onsubmit="fazerLoginProfessor(event)">
+    <label for="loginEmail">E-mail institucional</label>
+    <input id="loginEmail" type="email" required placeholder="seu.email@escola...">
+    <label for="loginSenha">Senha / PIN</label>
+    <input id="loginSenha" type="password" required placeholder="Digite sua senha">
+    <button class="primary" id="btnLoginProf" type="submit">ENTRAR</button>
+  </form>
+</div>
+
+<div id="profStatus" class="notice info"></div>
+
 <div id="profConteudo" class="hidden">
-<p><strong id="profNome"></strong><br><span class="meta" id="profEmail"></span></p>
-<label for="atribuicao">Turma e componente curricular</label><select id="atribuicao"><option value="">Selecione sua atribuição</option></select>
-<div class="actions"><button onclick="carregarAlunos()">CARREGAR ESTUDANTES</button></div>
-<div id="gradeWrap" class="hidden"><p class="muted">Preencha a média anual e, quando aplicável, a nota da prova final. Notas de 0 a 10. Deixe em branco o campo ainda não lançado.</p>
-<div style="overflow-x:auto"><table><thead><tr><th>Estudante</th><th>Média anual</th><th>Prova final</th><th>Ação</th></tr></thead><tbody id="linhas"></tbody></table></div>
-<div class="actions"><button class="primary" id="btnSalvarLote" onclick="salvar()">SALVAR LANÇAMENTOS EM LOTE</button></div></div>
-</div><div id="msgProfessor" class="notice"></div>
+  <div class="actions" style="justify-content:space-between;align-items:center">
+    <p style="margin:0"><strong id="profNome"></strong><br><span class="meta" id="profEmail"></span></p>
+    <button type="button" style="background:#647789;margin:0;padding:9px 14px" onclick="sairProfessor()">SAIR</button>
+  </div>
+  <label for="atribuicao">Turma e componente curricular</label><select id="atribuicao"><option value="">Selecione sua atribuição</option></select>
+  <div class="actions"><button onclick="carregarAlunos()">CARREGAR ESTUDANTES</button></div>
+  <div id="gradeWrap" class="hidden"><p class="muted">Preencha a média anual e, quando aplicável, a nota da prova final. Notas de 0 a 10. Deixe em branco o campo ainda não lançado.</p>
+  <div style="overflow-x:auto"><table><thead><tr><th>Estudante</th><th>Média anual</th><th>Prova final</th><th>Ação</th></tr></thead><tbody id="linhas"></tbody></table></div>
+  <div class="actions"><button class="primary" id="btnSalvarLote" onclick="salvar()">SALVAR LANÇAMENTOS EM LOTE</button></div></div>
+</div>
+<div id="msgProfessor" class="notice"></div>
 <p class="foot">Os lançamentos ficam registrados com identificação do professor, data e horário.</p>
 </section>
 
@@ -155,6 +171,39 @@ table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{t
 </section>
 </main>
 <script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycby7VOcIHSNvqJn3xuc0I6mHrj5kj3hXp0w7_a3pgdPmsyLj9qV92odqHx4M_rdSAIGD/exec';
+
+// Adaptador automático: converte todas as chamadas google.script.run em fetch()
+if (typeof google === 'undefined' || !google.script || !google.script.run) {
+  function criarRunner(onSuccess, onFailure) {
+    return new Proxy({}, {
+      get(_, prop) {
+        if (prop === 'withSuccessHandler') return fn => criarRunner(fn, onFailure);
+        if (prop === 'withFailureHandler') return fn => criarRunner(onSuccess, fn);
+        return (...args) => {
+          fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              acao: prop,
+              args,
+              token: sessionStorage.getItem('elouf_token') || ''
+            })
+          })
+          .then(r => r.json())
+          .then(d => {
+            if (d && d.sessaoExpirada) sairProfessor(true);
+            if (onSuccess) onSuccess(d);
+          })
+          .catch(err => {
+            if (onFailure) onFailure(err);
+          });
+        };
+      }
+    });
+  }
+  window.google = { script: { run: criarRunner(null, null) } };
+}
 let contexto=null, alunos=[];
 function trocar(area){
  document.getElementById('areaAluno').classList.toggle('hidden',area!=='aluno');
@@ -185,18 +234,69 @@ function consultar(ev){
  .consultarResultado(document.getElementById('siaep').value,document.getElementById('nascimento').value);
 }
 function novaConsulta(){document.getElementById('resultado').classList.add('hidden');document.getElementById('siaep').value='';document.getElementById('nascimento').value='';}
-function iniciarProfessor(){
- google.script.run.withSuccessHandler(d=>{
-  const s=document.getElementById('profStatus');
-  if(!d||!d.ok){s.textContent=d?.mensagem||'Acesso não autorizado.';return}
-  contexto=d;document.getElementById('profNome').textContent=d.nome;document.getElementById('profEmail').textContent=d.email;
-  if(d.ehGestor)document.getElementById('tabGestao').classList.remove('hidden');
-  const sel=document.getElementById('atribuicao');
-  d.atribuicoes.forEach((a,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=a.turma+' — '+a.componente;sel.appendChild(o)});
-  s.style.display='none';document.getElementById('profConteudo').classList.remove('hidden');
- }).withFailureHandler(()=>aviso('profStatus','Não foi possível verificar a conta Google.')).obterContextoProfessor();
+function preencherContextoProfessor(d) {
+  contexto = d;
+  document.getElementById('profNome').textContent = d.nome;
+  document.getElementById('profEmail').textContent = d.email;
+  if (d.ehGestor) document.getElementById('tabGestao').classList.remove('hidden');
+  const sel = document.getElementById('atribuicao');
+  sel.replaceChildren();
+  const op0 = document.createElement('option');
+  op0.value = ''; op0.textContent = 'Selecione sua atribuição';
+  sel.appendChild(op0);
+  d.atribuicoes.forEach((a, i) => {
+    const o = document.createElement('option');
+    o.value = String(i); o.textContent = a.turma + ' — ' + a.componente;
+    sel.appendChild(o);
+  });
+  document.getElementById('profLoginWrap').classList.add('hidden');
+  document.getElementById('profStatus').style.display = 'none';
+  document.getElementById('profConteudo').classList.remove('hidden');
 }
-function carregarAlunos(){
+
+function iniciarProfessor() {
+  const token = sessionStorage.getItem('elouf_token');
+  if (!token) {
+    document.getElementById('profLoginWrap').classList.remove('hidden');
+    document.getElementById('profConteudo').classList.add('hidden');
+    document.getElementById('profStatus').style.display = 'none';
+    return;
+  }
+  aviso('profStatus', 'Restaurando sua sessão...', 'info');
+  google.script.run.withSuccessHandler(d => {
+    if (!d || !d.ok) { sairProfessor(true); return; }
+    preencherContextoProfessor(d);
+  }).withFailureHandler(() => sairProfessor(true)).obterContextoProfessor();
+}
+
+function fazerLoginProfessor(ev) {
+  ev.preventDefault();
+  const btn = document.getElementById('btnLoginProf');
+  btn.disabled = true; btn.textContent = 'ENTRANDO...';
+  document.getElementById('profStatus').style.display = 'none';
+  const email = document.getElementById('loginEmail').value;
+  const senha = document.getElementById('loginSenha').value;
+  google.script.run.withSuccessHandler(d => {
+    btn.disabled = false; btn.textContent = 'ENTRAR';
+    if (!d || !d.ok) { aviso('profStatus', d?.mensagem || 'Não foi possível entrar.'); return; }
+    sessionStorage.setItem('elouf_token', d.token);
+    document.getElementById('loginSenha').value = '';
+    preencherContextoProfessor(d);
+  }).withFailureHandler(() => {
+    btn.disabled = false; btn.textContent = 'ENTRAR';
+    aviso('profStatus', 'Falha de conexão com o servidor. Tente novamente.');
+  }).loginProfessor(email, senha);
+}
+
+function sairProfessor(silencioso) {
+  sessionStorage.removeItem('elouf_token');
+  contexto = null; alunos = [];
+  document.getElementById('profConteudo').classList.add('hidden');
+  document.getElementById('gradeWrap').classList.add('hidden');
+  document.getElementById('tabGestao').classList.add('hidden');
+  document.getElementById('profLoginWrap').classList.remove('hidden');
+  if (!silencioso) aviso('profStatus', 'Você saiu da Área do professor.', 'info');
+}function carregarAlunos(){
  const v=document.getElementById('atribuicao').value;if(v===''){aviso('msgProfessor','Selecione uma atribuição.');return}
  const a=contexto.atribuicoes[Number(v)];aviso('msgProfessor','Carregando estudantes...','info');
  google.script.run.withSuccessHandler(d=>{
