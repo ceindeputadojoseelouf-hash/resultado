@@ -1,179 +1,880 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><base target="_top"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-:root{--navy:#123b60;--blue:#1e5a87;--ink:#172b3d;--muted:#647789;--line:#dce5ec;--bg:#f3f6f9;--green:#16794b;--amber:#996515;--red:#a12b35}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(135deg,var(--navy),var(--blue));color:white;padding:22px 16px}
-.brand{max-width:1000px;margin:auto;display:flex;align-items:center;gap:12px}.mark{background:white;color:var(--navy);border-radius:12px;width:46px;height:46px;display:grid;place-items:center;font-size:24px;font-weight:bold}
-.brand strong{font-size:18px}.brand small{display:block;font-size:11px;opacity:.85;margin-top:4px}
-main{max-width:1000px;margin:22px auto;padding:0 14px}.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tabs button{width:auto;margin:0;padding:11px 16px;background:#e4ebf1;color:var(--navy)}.tabs button.active{background:var(--navy);color:white}
-.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 25px #123b6010;margin-bottom:16px}
-h1{font-size:24px;color:var(--navy);margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}.intro,.muted{color:var(--muted);font-size:14px;line-height:1.5}
-label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}input,select{width:100%;border:1px solid #cbd7e0;border-radius:8px;padding:12px;font-size:15px;background:white;color:var(--ink)}
-button{border:0;border-radius:8px;background:var(--navy);color:white;padding:13px 16px;font-weight:bold;cursor:pointer;margin-top:16px}button:disabled{opacity:.55}
-.primary{width:100%}.notice{padding:12px;border-radius:8px;font-size:13px;margin-top:12px;display:none}.error{background:#fff0f0;color:#8e2630}.info{background:#eef5fa;color:#254e6c}.success{background:#eaf6ef;color:var(--green)}
-.hidden{display:none!important}.student{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:15px}.meta{color:var(--muted);font-size:12px}
-.status{padding:15px;border-radius:10px;background:#eef5fa;margin:14px 0}.status b{font-size:21px}.status small{display:block;font-size:11px;font-weight:bold;margin-bottom:5px}
-.aprovado,.aprovado_conselho{background:#eaf6ef;color:var(--green)}.prova_final,.aprovado_com_pendencia,.em_apuracao{background:#fff6e5;color:var(--amber)}.retido{background:#fff0f0;color:var(--red)}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted)}td input{min-width:90px;padding:9px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{width:auto}.save-one{margin:0;padding:9px 11px;font-size:11px;white-space:nowrap}.foot{text-align:center;color:#8292a0;font-size:11px;margin:18px 0}
-@media(max-width:600px){.panel{padding:17px}h1{font-size:21px}table{font-size:12px}th,td{padding:8px 5px}}
-</style></head>
+<html lang="pt-BR">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Elouf | Centro Educa Mais Deputado José Ribamar Elouf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0b2e59;
+      --blue: #14488a;
+      --blue-soft: #eaf1f8;
+      --accent-red: #c8102e;
+      --accent-gold: #d99b26;
+      --ink: #162638;
+      --muted: #586b7e;
+      --line: #d6e0ea;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --green: #146c43;
+      --green-bg: #e8f5ee;
+      --amber: #8f5b0c;
+      --amber-bg: #fff6e5;
+      --red: #9e222d;
+      --red-bg: #fdeeee;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Faixa tricolor institucional no topo */
+    .top-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent-red) 0%, var(--accent-red) 35%, var(--accent-gold) 35%, var(--accent-gold) 50%, var(--blue) 50%, var(--navy) 100%);
+    }
+
+    /* Cabeçalho Institucional */
+    header {
+      background: linear-gradient(135deg, #082344 0%, var(--navy) 55%, var(--blue) 100%);
+      color: #ffffff;
+      padding: 20px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 18px rgba(8, 35, 68, 0.18);
+    }
+
+    .brand {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .logo-school-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .logo-school-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback-crest {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .logo-fallback-crest span {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-fallback-crest small {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--accent-red);
+      margin-top: 2px;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #cfe2f7;
+      margin-bottom: 4px;
+    }
+
+    .brand-titles strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .brand-titles small {
+      display: block;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .brand-logos-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 8px 14px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand-logos-right img {
+      height: 36px;
+      width: auto;
+      max-width: 135px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-divider {
+      width: 1px;
+      height: 26px;
+      background: #d6e0ea;
+    }
+
+    .gov-badge-fallback {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .gov-badge-fallback b {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--navy);
+    }
+
+    .gov-badge-fallback span {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--accent-red);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Container Principal */
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    /* Navegação por Abas */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      background: #e1e8f0;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .tabs button {
+      width: auto;
+      margin: 0;
+      padding: 10px 18px;
+      background: transparent;
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .tabs button:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .tabs button.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(11, 46, 89, 0.25);
+    }
+
+    /* Painéis e Cartões */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 6px 22px rgba(11, 46, 89, 0.06);
+      margin-bottom: 18px;
+    }
+
+    main > .panel {
+      border-top: 4px solid var(--navy);
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 6px;
+      letter-spacing: -0.3px;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 12px;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+
+    .intro, .muted {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      margin-top: 0;
+    }
+
+    /* Formulários */
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 14px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #c3d1df;
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 14.5px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(20, 72, 138, 0.14);
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--blue);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .primary {
+      width: 100%;
+    }
+
+    /* Avisos e Alertas */
+    .notice {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-top: 14px;
+      display: none;
+      border-left: 4px solid transparent;
+    }
+
+    .error {
+      background: var(--red-bg);
+      color: var(--red);
+      border-left-color: var(--red);
+    }
+
+    .info {
+      background: var(--blue-soft);
+      color: var(--navy);
+      border-left-color: var(--blue);
+    }
+
+    .success {
+      background: var(--green-bg);
+      color: var(--green);
+      border-left-color: var(--green);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Resultado Individual do Estudante */
+    .student {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 16px;
+      margin-bottom: 16px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .status {
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      margin: 14px 0;
+      border: 1px solid rgba(11, 46, 89, 0.1);
+    }
+
+    .status b {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .status small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .aprovado, .aprovado_conselho {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: rgba(20, 108, 67, 0.25);
+    }
+
+    .prova_final, .aprovado_com_pendencia, .em_apuracao {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: rgba(143, 91, 12, 0.25);
+    }
+
+    .retido {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: rgba(158, 34, 45, 0.25);
+    }
+
+    /* Tabelas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--navy);
+      background: #f4f7fa;
+      border-top: 1px solid var(--line);
+    }
+
+    tbody tr:hover {
+      background: #f9fbfd;
+    }
+
+    td input {
+      min-width: 90px;
+      padding: 8px 10px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .actions button {
+      width: auto;
+    }
+
+    .save-one {
+      margin: 0;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    .foot {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 18px 0 0;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+
+    /* Rodapé Institucional */
+    footer.site-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      padding: 18px 16px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner strong {
+      color: var(--navy);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 720px) {
+      .brand {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .brand-logos-right {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .panel {
+        padding: 18px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      table {
+        font-size: 12.5px;
+      }
+      th, td {
+        padding: 8px 6px;
+      }
+    }
+
+    @media print {
+      .top-bar, .tabs, button, .foot, footer.site-footer {
+        display: none !important;
+      }
+      header {
+        background: #0b2e59 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .panel {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
 <body>
-<header><div class="brand"><div class="mark">E</div><div><strong>PORTAL ELOUF</strong><small>CENTRO EDUCA MAIS DEPUTADO JOSÉ RIBAMAR ELOUF · ANO LETIVO 2026</small></div></div></header>
-<main>
-<div class="tabs"><button id="tabAluno" class="active" onclick="trocar('aluno')">Consulta do estudante</button><button id="tabProfessor" onclick="trocar('professor')">Área do professor</button><button id="tabGestao" class="hidden" onclick="trocar('gestao')">Painel de gestão</button></div>
+  <div class="top-bar"></div>
+  <header>
+    <div class="brand">
+      <div class="brand-left">
+        <div class="logo-school-box">
+          <img src="logo-escola.png" alt="Logo CEM Dep. José Ribamar Elouf"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="logo-fallback-crest" style="display:none;">
+            <span>E</span>
+            <small>ELOUF</small>
+          </div>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-eyebrow">Governo do Estado do Maranhão · Secretaria de Estado da Educação</span>
+          <strong>CENTRO EDUCA MAIS DEPUTADO JOSÉ RIBAMAR ELOUF</strong>
+          <small>Portal de Resultados Escolares · Ensino Médio Integral · Ano Letivo 2026</small>
+        </div>
+      </div>
 
-<section id="areaAluno" class="panel">
-<h1>Resultado escolar</h1><p class="intro">Informe o código SIAEP e a data de nascimento do estudante para consultar o resultado individual.</p>
-<form onsubmit="consultar(event)">
-<label for="siaep">Código do estudante no SIAEP</label><input id="siaep" required maxlength="40" autocomplete="off" placeholder="Digite o código SIAEP">
-<label for="nascimento">Data de nascimento</label><input id="nascimento" required type="date">
-<button class="primary" id="btnConsulta">CONSULTAR RESULTADO</button></form><div id="msgAluno" class="notice"></div>
-<div id="resultado" class="hidden"><hr><div class="student"><span class="meta">ESTUDANTE</span><h2 id="nome"></h2><div class="meta" id="turma"></div><div class="meta" id="ano"></div></div>
-<div id="faixa" class="status"><small>SITUAÇÃO ESCOLAR</small><br><b id="situacao"></b></div><h2>Componentes que exigem atenção</h2><div id="componentes"></div><p id="orientacao" class="intro"></p><button class="primary" onclick="novaConsulta()">NOVA CONSULTA</button></div>
-<p class="foot">As informações são individuais. Em caso de dúvidas, procure a secretaria escolar.</p>
-</section>
+      <div class="brand-logos-right">
+        <img src="logo-educamais.png" alt="Centros Educa Mais"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='none';">
+        <div class="logo-divider"></div>
+        <img src="logo-seduc.png" alt="SEDUC-MA / Governo do Maranhão"
+             onerror="this.style.display='none'; document.getElementById('govFallbackBadge').style.display='flex';">
+        <div id="govFallbackBadge" class="gov-badge-fallback" style="display:none;">
+          <b>SEDUC-MA · URE TIMON</b>
+          <span>Escola da Escolha · Tempo Integral</span>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<section id="areaProfessor" class="panel hidden">
-<h1>Área do professor</h1><p class="intro">Acesse com o e-mail institucional e a senha cadastrada pela gestão. Você verá somente as turmas e componentes atribuídos a você.</p>
+  <main>
+    <div class="tabs">
+      <button id="tabAluno" class="active" onclick="trocar('aluno')">Consulta do estudante</button>
+      <button id="tabProfessor" onclick="trocar('professor')">Área do professor</button>
+      <button id="tabGestao" class="hidden" onclick="trocar('gestao')">Painel de gestão</button>
+    </div>
 
-<div id="profLoginWrap">
-  <form onsubmit="fazerLoginProfessor(event)">
-    <label for="loginEmail">E-mail institucional</label>
-    <input id="loginEmail" type="email" required placeholder="seu.email@escola...">
-    <label for="loginSenha">Senha / PIN</label>
-    <input id="loginSenha" type="password" required placeholder="Digite sua senha">
-    <button class="primary" id="btnLoginProf" type="submit">ENTRAR</button>
-  </form>
-</div>
+    <section id="areaAluno" class="panel">
+      <h1>Resultado escolar</h1>
+      <p class="intro">Informe o código SIAEP e a data de nascimento do estudante para consultar o resultado individual.</p>
+      <form onsubmit="consultar(event)">
+        <label for="siaep">Código do estudante no SIAEP</label>
+        <input id="siaep" required maxlength="40" autocomplete="off" placeholder="Digite o código SIAEP">
+        <label for="nascimento">Data de nascimento</label>
+        <input id="nascimento" required type="date">
+        <button class="primary" id="btnConsulta">CONSULTAR RESULTADO</button>
+      </form>
+      <div id="msgAluno" class="notice"></div>
+      <div id="resultado" class="hidden">
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+        <div class="student">
+          <span class="meta">ESTUDANTE</span>
+          <h2 id="nome" style="margin:4px 0 6px"></h2>
+          <div class="meta" id="turma"></div>
+          <div class="meta" id="ano"></div>
+        </div>
+        <div id="faixa" class="status">
+          <small>SITUAÇÃO ESCOLAR</small><br>
+          <b id="situacao"></b>
+        </div>
+        <h2>Componentes que exigem atenção</h2>
+        <div id="componentes"></div>
+        <p id="orientacao" class="intro"></p>
+        <div class="actions">
+          <button class="primary" onclick="novaConsulta()">NOVA CONSULTA</button>
+          <button type="button" style="background:#586b7e" onclick="window.print()">IMPRIMIR COMPROVANTE</button>
+        </div>
+      </div>
+      <p class="foot">As informações são individuais. Em caso de dúvidas, procure a secretaria escolar.</p>
+    </section>
 
-<div id="profStatus" class="notice info"></div>
+    <section id="areaProfessor" class="panel hidden">
+      <h1>Área do professor</h1>
+      <p class="intro">Acesse com o e-mail institucional e a senha cadastrada pela gestão. Você verá somente as turmas e componentes atribuídos a você.</p>
 
-<div id="profConteudo" class="hidden">
-  <div class="actions" style="justify-content:space-between;align-items:center">
-    <p style="margin:0"><strong id="profNome"></strong><br><span class="meta" id="profEmail"></span></p>
-    <button type="button" style="background:#647789;margin:0;padding:9px 14px" onclick="sairProfessor()">SAIR</button>
-  </div>
-  <label for="atribuicao">Turma e componente curricular</label><select id="atribuicao"><option value="">Selecione sua atribuição</option></select>
-  <div class="actions"><button onclick="carregarAlunos()">CARREGAR ESTUDANTES</button></div>
-  <div id="gradeWrap" class="hidden"><p class="muted">Preencha a média anual e, quando aplicável, a nota da prova final. Notas de 0 a 10. Deixe em branco o campo ainda não lançado.</p>
-  <div style="overflow-x:auto"><table><thead><tr><th>Estudante</th><th>Média anual</th><th>Prova final</th><th>Ação</th></tr></thead><tbody id="linhas"></tbody></table></div>
-  <div class="actions"><button class="primary" id="btnSalvarLote" onclick="salvar()">SALVAR LANÇAMENTOS EM LOTE</button></div></div>
-</div>
-<div id="msgProfessor" class="notice"></div>
-<p class="foot">Os lançamentos ficam registrados com identificação do professor, data e horário.</p>
-</section>
+      <div id="profLoginWrap">
+        <form onsubmit="fazerLoginProfessor(event)">
+          <label for="loginEmail">E-mail institucional</label>
+          <input id="loginEmail" type="email" required placeholder="seu.email@escola...">
+          <label for="loginSenha">Senha / PIN</label>
+          <input id="loginSenha" type="password" required placeholder="Digite sua senha">
+          <button class="primary" id="btnLoginProf" type="submit">ENTRAR</button>
+        </form>
+      </div>
 
-<section id="areaGestao" class="panel hidden">
- <div class="actions" style="justify-content:space-between;align-items:center"><div><h1>Painel de gestão</h1><p class="intro" id="gestaoSubtitulo">Acompanhamento dos resultados escolares.</p></div><button onclick="carregarPainelGestao()">ATUALIZAR PAINEL</button></div>
- <div id="gestaoMsg" class="notice"></div>
- <div class="actions" style="gap:12px;flex-wrap:wrap;margin:14px 0">
-  <div class="status"><small>ESTUDANTES ATIVOS</small><b id="kEstudantes">—</b></div><div class="status"><small>TURMAS</small><b id="kTurmas">—</b></div>
-  <div class="status"><small>PROFESSORES ATIVOS</small><b id="kProfessores">—</b></div><div class="status"><small>ATRIBUIÇÕES</small><b id="kAtribuicoes">—</b></div>
-  <div class="status"><small>REGISTROS DE RESULTADOS</small><b id="kRegistros">—</b></div>
- </div>
- <div class="panel" style="box-shadow:none"><h2>Publicação das consultas</h2><p class="intro" id="statusPublicacao">Verificando...</p><div class="actions"><button onclick="mudarPublicacao('SIM')">LIBERAR CONSULTAS</button><button onclick="mudarPublicacao('NAO')">BLOQUEAR CONSULTAS</button></div></div>
- 
+      <div id="profStatus" class="notice info"></div>
 
- <details class="panel" style="box-shadow:none" id="painelGerenciarEstudantes">
-  <summary style="cursor:pointer;font-weight:bold;color:var(--navy);font-size:18px">Gestão de estudantes — cadastrar, consultar, editar e inativar</summary>
-  <p class="intro">Gerencie os seis campos da base cadastral sem editar diretamente a planilha. As notas e os resultados acadêmicos são preservados.</p>
-  <div class="actions" style="align-items:end;gap:10px">
-   <div style="flex:2;min-width:220px"><label for="filtroEstudantesGestao">Pesquisar por nome, código SIAEP ou turma</label><input id="filtroEstudantesGestao" placeholder="Digite para pesquisar"></div>
-   <div style="flex:1;min-width:150px"><label for="situacaoEstudantesGestao">Exibir</label><select id="situacaoEstudantesGestao"><option value="ATIVOS">Ativos</option><option value="INATIVOS">Inativos</option><option value="TODOS">Todos</option></select></div>
-   <button type="button" onclick="carregarEstudantesGestao()">PESQUISAR</button>
-   <button type="button" onclick="novoEstudanteGestao()">NOVO ESTUDANTE</button>
-  </div>
-  <div id="formEstudanteGestao" class="hidden" style="border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:14px">
-   <h3 id="tituloFormEstudante">Cadastrar estudante</h3>
-   <p class="intro">O código SIAEP identifica o estudante. Para editar, selecione um registro na tabela.</p>
-   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">
-    <div><label for="cadCodigo">Código SIAEP</label><input id="cadCodigo" maxlength="60" autocomplete="off"></div>
-    <div><label for="cadNome">Nome completo</label><input id="cadNome" maxlength="180"></div>
-    <div><label for="cadTurma">Turma</label><select id="cadTurma"><option value="">Selecione</option></select></div>
-    <div><label for="cadNascimento">Data de nascimento</label><input id="cadNascimento" type="date"></div>
-    <div><label for="cadConselho">Decisão do Conselho</label><select id="cadConselho"><option value="NAO">Não</option><option value="SIM">Sim</option></select></div>
-   </div>
-   <div class="actions"><button type="button" onclick="salvarEstudanteGestaoUI()">SALVAR CADASTRO</button><button type="button" style="background:#647789" onclick="cancelarEdicaoEstudante()">CANCELAR</button></div>
-   <p id="msgFormEstudante" class="notice"></p>
-  </div>
-  <div style="margin-top:16px;overflow-x:auto">
-   <table><thead><tr><th>Código SIAEP</th><th>Nome</th><th>Turma</th><th>Nascimento</th><th>Situação</th><th>Conselho</th><th>Ações</th></tr></thead>
-   <tbody id="tabelaEstudantesGestao"></tbody></table>
-  </div>
-  <p id="msgListaEstudantes" class="notice"></p>
-  <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px">
-   <h3>Importação de estudantes por CSV</h3>
-   <p class="intro">Arquivo com cabeçalhos: CODIGO_SIAEP, NOME, TURMA, DATA_NASCIMENTO, DECISAO_CONSELHO. A importação valida todos os registros antes de gravar. Limite: 500 por operação.</p>
-   <input type="file" id="arquivoImportarEstudantes" accept=".csv,text/csv">
-   <button type="button" onclick="validarImportacaoEstudantesUI()">VALIDAR E IMPORTAR CSV</button>
-   <p id="msgImportarEstudantes" class="notice"></p>
-  </div>
- </details>
+      <div id="profConteudo" class="hidden">
+        <div class="actions" style="justify-content:space-between;align-items:center;background:#f8fafc;padding:12px 14px;border-radius:10px;border:1px solid var(--line)">
+          <p style="margin:0"><strong id="profNome" style="color:var(--navy)"></strong><br><span class="meta" id="profEmail"></span></p>
+          <button type="button" style="background:#586b7e;margin:0;padding:9px 14px" onclick="sairProfessor()">SAIR</button>
+        </div>
+        <label for="atribuicao">Turma e componente curricular</label>
+        <select id="atribuicao"><option value="">Selecione sua atribuição</option></select>
+        <div class="actions"><button onclick="carregarAlunos()">CARREGAR ESTUDANTES</button></div>
+        <div id="gradeWrap" class="hidden">
+          <p class="muted" style="margin-top:14px">Preencha a média anual e, quando aplicável, a nota da prova final. Notas de 0 a 10. Deixe em branco o campo ainda não lançado.</p>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Estudante</th><th>Média anual</th><th>Prova final</th><th>Ação</th></tr></thead>
+              <tbody id="linhas"></tbody>
+            </table>
+          </div>
+          <div class="actions"><button class="primary" id="btnSalvarLote" onclick="salvar()">SALVAR LANÇAMENTOS EM LOTE</button></div>
+        </div>
+      </div>
+      <div id="msgProfessor" class="notice"></div>
+      <p class="foot">Os lançamentos ficam registrados com identificação do professor, data e horário.</p>
+    </section>
 
- <div class="panel" style="box-shadow:none">
-  <h2>Gerenciar atribuições docentes</h2>
-  <p class="intro">Selecione o professor, a turma e o componente curricular. A alteração será registrada na aba ATRIBUICOES. Se já houver outro professor ativo para a mesma combinação, o vínculo anterior será desativado e substituído.</p>
-  <label for="atrProfessorGestao">Professor</label><select id="atrProfessorGestao"><option value="">Selecione o professor</option></select>
-  <label for="atrTurmaGestao">Turma</label><select id="atrTurmaGestao" onchange="atualizarComponentesGestao()"><option value="">Selecione a turma</option></select>
-  <label for="atrComponenteGestao">Componente curricular</label><select id="atrComponenteGestao"><option value="">Selecione o componente</option></select>
-  <div class="actions"><button onclick="salvarAtribuicaoPeloPainel()">SALVAR ATRIBUIÇÃO</button><button type="button" onclick="carregarDadosAtribuicoes()">ATUALIZAR LISTAS</button></div>
-  <div id="atribuicaoGestaoMsg" class="notice"></div>
- </div>
-<div class="panel" style="box-shadow:none"><h2>Situação geral dos estudantes</h2><div id="situacoesGestao" class="actions"></div></div>
- <div class="panel" style="box-shadow:none"><h2>Estudantes por turma</h2><div style="overflow-x:auto"><table><thead><tr><th>Turma</th><th>Estudantes ativos</th></tr></thead><tbody id="tabelaTurmas"></tbody></table></div></div>
- <div class="panel" style="box-shadow:none"><h2>Acompanhamento dos lançamentos por componente</h2><p class="intro">O percentual considera as médias anuais preenchidas em relação aos estudantes ativos da turma. Notas de prova final são acompanhadas separadamente.</p><p class="intro"><strong>Observação:</strong> componentes não avaliativos permanecem na matriz curricular, mas não aparecem nesta tabela nem entram nos cálculos de resultado.</p><div style="overflow-x:auto"><table><thead><tr><th>Turma</th><th>Componente</th><th>Professor(es)</th><th>Alunos</th><th>Médias</th><th>Provas finais</th><th>Pendentes</th><th>Conclusão</th></tr></thead><tbody id="tabelaProgresso"></tbody></table></div></div>
- <div class="panel" style="box-shadow:none">
-  <div class="actions" style="justify-content:space-between;align-items:center">
-   <div><h2>Acompanhamento dos lançamentos por professor</h2>
-   <p class="intro">O percentual considera somente as turmas e os componentes atribuídos a cada professor.</p></div>
-   <button type="button" onclick="exportarResumoProfessores()">EXPORTAR RESUMO (CSV)</button>
-   <button type="button" onclick="exportarDetalhamentoProfessores()">EXPORTAR DETALHAMENTO (CSV)</button>
-  </div>
-  <div style="margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#f8fafc">
-   <h3 style="margin:0 0 6px">Painel de atenção da gestão</h3>
-   <p class="intro">Classificação automática conforme o percentual de médias anuais lançadas por professor.</p>
-   <div id="resumoAtencaoProfessores" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:12px 0"></div>
-   <h3 style="margin:18px 0 8px">Professores que precisam de acompanhamento</h3>
-   <div style="overflow-x:auto"><table>
-    <thead><tr><th>Prioridade</th><th>Professor</th><th>E-mail</th><th>Turmas</th><th>Médias lançadas</th><th>Pendentes</th><th>Conclusão</th></tr></thead>
-    <tbody id="tabelaAtencaoProfessores"></tbody>
-   </table></div>
-   <h3 style="margin:18px 0 8px">Componentes totalmente pendentes por professor</h3>
-   <div style="overflow-x:auto"><table>
-    <thead><tr><th>Professor</th><th>Turma</th><th>Componente</th><th>Estudantes</th><th>Médias lançadas</th><th>Pendentes</th></tr></thead>
-    <tbody id="tabelaComponentesPendentesProfessor"></tbody>
-   </table></div>
-   <h3 style="margin:20px 0 8px">Registro de cobrança e acompanhamento</h3>
-   <p class="intro">Registre a data da cobrança, o prazo para regularização, a justificativa apresentada e a situação de cada atribuição com médias pendentes.</p>
-   <div style="overflow-x:auto"><table>
-    <thead><tr><th>Professor</th><th>Turma / componente</th><th>Alunos sem média</th><th>Data da cobrança</th><th>Prazo</th><th>Situação</th><th>Justificativa / observação</th><th>Ação</th></tr></thead>
-    <tbody id="tabelaRegistrosAcompanhamento"></tbody>
-   </table></div>
-   <p id="msgRegistrosAcompanhamento" class="notice"></p>
-  </div>
-  <div style="overflow-x:auto"><table>
-   <thead><tr><th>Professor</th><th>Turmas</th><th>Componentes</th><th>Esperados</th><th>Médias lançadas</th><th>Pendentes</th><th>Provas finais</th><th>Sem lançamento</th><th>Conclusão</th></tr></thead>
-   <tbody id="tabelaProfessores"></tbody>
-  </table></div>
-  <div style="overflow-x:auto;margin-top:18px"><h3>Detalhamento por professor, turma e componente</h3>
-   <table><thead><tr><th>Professor</th><th>E-mail</th><th>Turma</th><th>Componente</th><th>Estudantes</th><th>Médias lançadas</th><th>Pendentes</th><th>Provas finais</th><th>Conclusão</th></tr></thead>
-   <tbody id="tabelaDetalheProfessores"></tbody></table>
-  </div>
-  <div style="overflow-x:auto;margin-top:18px"><h3>Componentes sem nenhum lançamento de média</h3>
-   <table><thead><tr><th>Turma</th><th>Componente</th><th>Professor(es)</th><th>Estudantes</th><th>Médias pendentes</th></tr></thead>
-   <tbody id="tabelaSemLancamento"></tbody></table>
-  </div>
- </div>
- <div class="panel" style="box-shadow:none"><h2>Últimas alterações de notas</h2><div style="overflow-x:auto"><table><thead><tr><th>Data/hora</th><th>Professor</th><th>Estudante (código parcial)</th><th>Turma</th><th>Componente</th><th>Campo</th><th>Anterior</th><th>Novo</th></tr></thead><tbody id="tabelaAuditoria"></tbody></table></div></div>
- <p class="foot">Painel restrito à equipe gestora. Não exibe códigos SIAEP completos nem datas de nascimento.</p>
-</section>
-</main>
+    <section id="areaGestao" class="panel hidden">
+      <div class="actions" style="justify-content:space-between;align-items:center">
+        <div>
+          <h1>Painel de gestão</h1>
+          <p class="intro" id="gestaoSubtitulo">Acompanhamento dos resultados escolares.</p>
+        </div>
+        <button onclick="carregarPainelGestao()">ATUALIZAR PAINEL</button>
+      </div>
+      <div id="gestaoMsg" class="notice"></div>
+      <div class="actions" style="gap:12px;flex-wrap:wrap;margin:14px 0">
+        <div class="status"><small>ESTUDANTES ATIVOS</small><b id="kEstudantes">—</b></div>
+        <div class="status"><small>TURMAS</small><b id="kTurmas">—</b></div>
+        <div class="status"><small>PROFESSORES ATIVOS</small><b id="kProfessores">—</b></div>
+        <div class="status"><small>ATRIBUIÇÕES</small><b id="kAtribuicoes">—</b></div>
+        <div class="status"><small>REGISTROS DE RESULTADOS</small><b id="kRegistros">—</b></div>
+      </div>
+      <div class="panel" style="box-shadow:none">
+        <h2>Publicação das consultas</h2>
+        <p class="intro" id="statusPublicacao">Verificando...</p>
+        <div class="actions">
+          <button onclick="mudarPublicacao('SIM')">LIBERAR CONSULTAS</button>
+          <button onclick="mudarPublicacao('NAO')" style="background:#9e222d">BLOQUEAR CONSULTAS</button>
+        </div>
+      </div>
+
+      <details class="panel" style="box-shadow:none" id="painelGerenciarEstudantes">
+        <summary style="cursor:pointer;font-weight:bold;color:var(--navy);font-size:17px">Gestão de estudantes — cadastrar, consultar, editar e inativar</summary>
+        <p class="intro" style="margin-top:8px">Gerencie os seis campos da base cadastral sem editar diretamente a planilha. As notas e os resultados acadêmicos são preservados.</p>
+        <div class="actions" style="align-items:end;gap:10px">
+          <div style="flex:2;min-width:220px"><label for="filtroEstudantesGestao">Pesquisar por nome, código SIAEP ou turma</label><input id="filtroEstudantesGestao" placeholder="Digite para pesquisar"></div>
+          <div style="flex:1;min-width:150px"><label for="situacaoEstudantesGestao">Exibir</label><select id="situacaoEstudantesGestao"><option value="ATIVOS">Ativos</option><option value="INATIVOS">Inativos</option><option value="TODOS">Todos</option></select></div>
+          <button type="button" onclick="carregarEstudantesGestao()">PESQUISAR</button>
+          <button type="button" onclick="novoEstudanteGestao()">NOVO ESTUDANTE</button>
+        </div>
+        <div id="formEstudanteGestao" class="hidden" style="border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:14px;background:#f8fafc">
+          <h3 id="tituloFormEstudante">Cadastrar estudante</h3>
+          <p class="intro">O código SIAEP identifica o estudante. Para editar, selecione um registro na tabela.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">
+            <div><label for="cadCodigo">Código SIAEP</label><input id="cadCodigo" maxlength="60" autocomplete="off"></div>
+            <div><label for="cadNome">Nome completo</label><input id="cadNome" maxlength="180"></div>
+            <div><label for="cadTurma">Turma</label><select id="cadTurma"><option value="">Selecione</option></select></div>
+            <div><label for="cadNascimento">Data de nascimento</label><input id="cadNascimento" type="date"></div>
+            <div><label for="cadConselho">Decisão do Conselho</label><select id="cadConselho"><option value="NAO">Não</option><option value="SIM">Sim</option></select></div>
+          </div>
+          <div class="actions">
+            <button type="button" onclick="salvarEstudanteGestaoUI()">SALVAR CADASTRO</button>
+            <button type="button" style="background:#586b7e" onclick="cancelarEdicaoEstudante()">CANCELAR</button>
+          </div>
+          <p id="msgFormEstudante" class="notice"></p>
+        </div>
+        <div style="margin-top:16px;overflow-x:auto">
+          <table>
+            <thead><tr><th>Código SIAEP</th><th>Nome</th><th>Turma</th><th>Nascimento</th><th>Situação</th><th>Conselho</th><th>Ações</th></tr></thead>
+            <tbody id="tabelaEstudantesGestao"></tbody>
+          </table>
+        </div>
+        <p id="msgListaEstudantes" class="notice"></p>
+        <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px">
+          <h3>Importação de estudantes por CSV</h3>
+          <p class="intro">Arquivo com cabeçalhos: CODIGO_SIAEP, NOME, TURMA, DATA_NASCIMENTO, DECISAO_CONSELHO. A importação valida todos os registros antes de gravar. Limite: 500 por operação.</p>
+          <input type="file" id="arquivoImportarEstudantes" accept=".csv,text/csv">
+          <button type="button" onclick="validarImportacaoEstudantesUI()">VALIDAR E IMPORTAR CSV</button>
+          <p id="msgImportarEstudantes" class="notice"></p>
+        </div>
+      </details>
+
+      <div class="panel" style="box-shadow:none">
+        <h2>Gerenciar atribuições docentes</h2>
+        <p class="intro">Selecione o professor, a turma e o componente curricular. A alteração será registrada na aba ATRIBUICOES. Se já houver outro professor ativo para a mesma combinação, o vínculo anterior será desativado e substituído.</p>
+        <label for="atrProfessorGestao">Professor</label><select id="atrProfessorGestao"><option value="">Selecione o professor</option></select>
+        <label for="atrTurmaGestao">Turma</label><select id="atrTurmaGestao" onchange="atualizarComponentesGestao()"><option value="">Selecione a turma</option></select>
+        <label for="atrComponenteGestao">Componente curricular</label><select id="atrComponenteGestao"><option value="">Selecione o componente</option></select>
+        <div class="actions">
+          <button onclick="salvarAtribuicaoPeloPainel()">SALVAR ATRIBUIÇÃO</button>
+          <button type="button" style="background:#586b7e" onclick="carregarDadosAtribuicoes()">ATUALIZAR LISTAS</button>
+        </div>
+        <div id="atribuicaoGestaoMsg" class="notice"></div>
+      </div>
+
+      <div class="panel" style="box-shadow:none">
+        <h2>Situação geral dos estudantes</h2>
+        <div id="situacoesGestao" class="actions"></div>
+      </div>
+
+      <div class="panel" style="box-shadow:none">
+        <h2>Estudantes por turma</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Turma</th><th>Estudantes ativos</th></tr></thead>
+            <tbody id="tabelaTurmas"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" style="box-shadow:none">
+        <h2>Acompanhamento dos lançamentos por componente</h2>
+        <p class="intro">O percentual considera as médias anuais preenchidas em relação aos estudantes ativos da turma. Notas de prova final são acompanhadas separadamente.</p>
+        <p class="intro"><strong>Observação:</strong> componentes não avaliativos permanecem na matriz curricular, mas não aparecem nesta tabela nem entram nos cálculos de resultado.</p>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Turma</th><th>Componente</th><th>Professor(es)</th><th>Alunos</th><th>Médias</th><th>Provas finais</th><th>Pendentes</th><th>Conclusão</th></tr></thead>
+            <tbody id="tabelaProgresso"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" style="box-shadow:none">
+        <div class="actions" style="justify-content:space-between;align-items:center">
+          <div>
+            <h2>Acompanhamento dos lançamentos por professor</h2>
+            <p class="intro">O percentual considera somente as turmas e os componentes atribuídos a cada professor.</p>
+          </div>
+          <div class="actions">
+            <button type="button" onclick="exportarResumoProfessores()">EXPORTAR RESUMO (CSV)</button>
+            <button type="button" style="background:#586b7e" onclick="exportarDetalhamentoProfessores()">EXPORTAR DETALHAMENTO (CSV)</button>
+          </div>
+        </div>
+
+        <div style="margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#f8fafc">
+          <h3 style="margin:0 0 6px">Painel de atenção da gestão</h3>
+          <p class="intro">Classificação automática conforme o percentual de médias anuais lançadas por professor.</p>
+          <div id="resumoAtencaoProfessores" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:12px 0"></div>
+
+          <h3 style="margin:18px 0 8px">Professores que precisam de acompanhamento</h3>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Prioridade</th><th>Professor</th><th>E-mail</th><th>Turmas</th><th>Médias lançadas</th><th>Pendentes</th><th>Conclusão</th></tr></thead>
+              <tbody id="tabelaAtencaoProfessores"></tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:18px 0 8px">Componentes totalmente pendentes por professor</h3>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Professor</th><th>Turma</th><th>Componente</th><th>Estudantes</th><th>Médias lançadas</th><th>Pendentes</th></tr></thead>
+              <tbody id="tabelaComponentesPendentesProfessor"></tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:20px 0 8px">Registro de cobrança e acompanhamento</h3>
+          <p class="intro">Registre a data da cobrança, o prazo para regularização, a justificativa apresentada e a situação de cada atribuição com médias pendentes.</p>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Professor</th><th>Turma / componente</th><th>Alunos sem média</th><th>Data da cobrança</th><th>Prazo</th><th>Situação</th><th>Justificativa / observação</th><th>Ação</th></tr></thead>
+              <tbody id="tabelaRegistrosAcompanhamento"></tbody>
+            </table>
+          </div>
+          <p id="msgRegistrosAcompanhamento" class="notice"></p>
+        </div>
+
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Professor</th><th>Turmas</th><th>Componentes</th><th>Esperados</th><th>Médias lançadas</th><th>Pendentes</th><th>Provas finais</th><th>Sem lançamento</th><th>Conclusão</th></tr></thead>
+            <tbody id="tabelaProfessores"></tbody>
+          </table>
+        </div>
+
+        <div style="overflow-x:auto;margin-top:18px">
+          <h3>Detalhamento por professor, turma e componente</h3>
+          <table>
+            <thead><tr><th>Professor</th><th>E-mail</th><th>Turma</th><th>Componente</th><th>Estudantes</th><th>Médias lançadas</th><th>Pendentes</th><th>Provas finais</th><th>Conclusão</th></tr></thead>
+            <tbody id="tabelaDetalheProfessores"></tbody>
+          </table>
+        </div>
+
+        <div style="overflow-x:auto;margin-top:18px">
+          <h3>Componentes sem nenhum lançamento de média</h3>
+          <table>
+            <thead><tr><th>Turma</th><th>Componente</th><th>Professor(es)</th><th>Estudantes</th><th>Médias pendentes</th></tr></thead>
+            <tbody id="tabelaSemLancamento"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" style="box-shadow:none">
+        <h2>Últimas alterações de notas</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Data/hora</th><th>Professor</th><th>Estudante (código parcial)</th><th>Turma</th><th>Componente</th><th>Campo</th><th>Anterior</th><th>Novo</th></tr></thead>
+            <tbody id="tabelaAuditoria"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="foot">Painel restrito à equipe gestora. Não exibe códigos SIAEP completos nem datas de nascimento.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Centro Educa Mais Deputado José Ribamar Elouf</strong><br>
+        Unidade Regional de Educação de Timon (URE Timon) · Secretaria de Estado da Educação do Maranhão (SEDUC-MA)
+      </div>
+      <div>
+        Portal Oficial de Resultados Escolares · Ano Letivo 2026
+      </div>
+    </div>
+  </footer>
+
 <script>
-  const API_URL = 'https://script.google.com/macros/s/AKfycby7VOcIHSNvqJn3xuc0I6mHrj5kj3hXp0w7_a3pgdPmsyLj9qV92odqHx4M_rdSAIGD/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycby7VOcIHSNvqJn3xuc0I6mHrj5kj3hXp0w7_a3pgdPmsyLj9qV92odqHx4M_rdSAIGD/exec';
 
-// Adaptador automático: converte todas as chamadas google.script.run em fetch()
 if (typeof google === 'undefined' || !google.script || !google.script.run) {
   function criarRunner(onSuccess, onFailure) {
     return new Proxy({}, {
@@ -204,6 +905,7 @@ if (typeof google === 'undefined' || !google.script || !google.script.run) {
   }
   window.google = { script: { run: criarRunner(null, null) } };
 }
+
 let contexto=null, alunos=[];
 function trocar(area){
  document.getElementById('areaAluno').classList.toggle('hidden',area!=='aluno');
@@ -227,13 +929,14 @@ function consultar(ev){
   document.getElementById('ano').textContent='Ano letivo: '+d.ano;document.getElementById('situacao').textContent=d.situacaoTexto;
   document.getElementById('faixa').className='status '+d.situacao.toLowerCase();
   const box=document.getElementById('componentes');box.replaceChildren();
-  if(!d.componentesPendentes.length){const p=document.createElement('p');p.className='success';p.textContent='Não há componentes curriculares pendentes.';box.appendChild(p)}
+  if(!d.componentesPendentes.length){const p=document.createElement('p');p.className='notice success';p.style.display='block';p.textContent='Não há componentes curriculares pendentes.';box.appendChild(p)}
   d.componentesPendentes.forEach(c=>{const p=document.createElement('p');p.textContent=c.nome+' — '+c.situacao;box.appendChild(p)});
   document.getElementById('orientacao').textContent=d.orientacao||'Procure a escola em caso de dúvidas.';
  }).withFailureHandler(()=>{b.disabled=false;b.textContent='CONSULTAR RESULTADO';aviso('msgAluno','Falha temporária. Tente novamente mais tarde.')})
  .consultarResultado(document.getElementById('siaep').value,document.getElementById('nascimento').value);
 }
 function novaConsulta(){document.getElementById('resultado').classList.add('hidden');document.getElementById('siaep').value='';document.getElementById('nascimento').value='';}
+
 function preencherContextoProfessor(d) {
   contexto = d;
   document.getElementById('profNome').textContent = d.nome;
@@ -296,7 +999,9 @@ function sairProfessor(silencioso) {
   document.getElementById('tabGestao').classList.add('hidden');
   document.getElementById('profLoginWrap').classList.remove('hidden');
   if (!silencioso) aviso('profStatus', 'Você saiu da Área do professor.', 'info');
-}function carregarAlunos(){
+}
+
+function carregarAlunos(){
  const v=document.getElementById('atribuicao').value;if(v===''){aviso('msgProfessor','Selecione uma atribuição.');return}
  const a=contexto.atribuicoes[Number(v)];aviso('msgProfessor','Carregando estudantes...','info');
  google.script.run.withSuccessHandler(d=>{
@@ -353,7 +1058,6 @@ function salvar(){
   aviso('msgProfessor',e?.message||'Erro ao salvar.');
  }).salvarLancamentos(a.turma,a.componente,alteracoes);
 }
-
 
 let linhasAcompanhamentoUI=[];
 
@@ -437,7 +1141,6 @@ function salvarRegistroAcompanhamentoUI(i,tr,btn){
  }).salvarRegistroAcompanhamentoGestao(dados);
 }
 
-
 let cacheEstudantesGestao=[];
 let codigoEdicaoEstudante='';
 
@@ -465,7 +1168,7 @@ function carregarEstudantesGestao(){
    const td=document.createElement('td');
    const editar=document.createElement('button');editar.type='button';editar.textContent='EDITAR';editar.style.cssText='margin:0 5px 4px 0;padding:7px 9px';editar.addEventListener('click',()=>editarEstudanteGestao(i));
    td.appendChild(editar);
-   const situacao=document.createElement('button');situacao.type='button';situacao.textContent=e.ativo?'INATIVAR':'REATIVAR';situacao.style.cssText='margin:0;padding:7px 9px;background:'+(e.ativo?'#9b343b':'#16794b');
+   const situacao=document.createElement('button');situacao.type='button';situacao.textContent=e.ativo?'INATIVAR':'REATIVAR';situacao.style.cssText='margin:0;padding:7px 9px;background:'+(e.ativo?'#9e222d':'#146c43');
    situacao.addEventListener('click',()=>alterarSituacaoEstudanteUI(e));td.appendChild(situacao);tr.appendChild(td);tb.appendChild(tr);
   });
   msg.className='notice success';msg.textContent=d.total+' estudante(s) encontrado(s).';
@@ -541,7 +1244,7 @@ function validarImportacaoEstudantesUI(){
  const reader=new FileReader();
  reader.onload=()=>{
   try{
-   const linhas=String(reader.result||'').replace(/^\uFEFF/,'').split(/\\r?\\n/).filter(x=>x.trim());
+   const linhas=String(reader.result||'').replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());
    if(linhas.length<2)throw new Error('O arquivo não contém registros.');
    const separar=l=>{const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const c=l[i];if(c==='"'&&l[i+1]==='"'&&q){cur+='"';i++;}else if(c==='"')q=!q;else if((c===';'||c===',')&&!q){out.push(cur.trim());cur='';}else cur+=c;}out.push(cur.trim());return out;};
    const cab=separar(linhas[0]).map(x=>x.toUpperCase());
@@ -580,11 +1283,10 @@ function carregarPainelGestao(){
   Object.keys(nomes).forEach(k=>{const b=document.createElement('div');b.className='status';const small=document.createElement('small');small.textContent=nomes[k].toUpperCase();const strong=document.createElement('b');strong.textContent=d.situacoes[k]||0;b.append(small,strong);sg.appendChild(b)});
   const tt=document.getElementById('tabelaTurmas');tt.replaceChildren();
   d.turmas.forEach(x=>{const tr=document.createElement('tr');[x.turma,x.total].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tt.appendChild(tr)});
-  
+
 const tp=document.getElementById('tabelaProgresso');
 tp.replaceChildren();
 
-// Indicadores gerais
 const a=d.acompanhamento;
 let resumo=document.getElementById('resumoLancamentos');
 
@@ -593,8 +1295,8 @@ if(!resumo){
   resumo.id='resumoLancamentos';
   resumo.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0;';
   const painelProgresso=tp.closest('.panel');
-const containerTabela=tp.parentElement.parentElement;
-painelProgresso.insertBefore(resumo,containerTabela);
+  const containerTabela=tp.parentElement.parentElement;
+  painelProgresso.insertBefore(resumo,containerTabela);
 }
 
 resumo.replaceChildren();
@@ -612,15 +1314,14 @@ indicadores.forEach(([titulo,valor])=>{
   card.style.cssText='background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:10px;padding:14px;min-width:0;';
   const t=document.createElement('div');
   t.textContent=titulo;
-  t.style.cssText='font-size:12px;color:var(--muted,#666);margin-bottom:8px;';
+  t.style.cssText='font-size:12px;color:var(--muted,#666);margin-bottom:8px;font-weight:600;';
   const v=document.createElement('strong');
   v.textContent=valor;
-  v.style.cssText='font-size:24px;';
+  v.style.cssText='font-size:24px;color:var(--navy);';
   card.append(t,v);
   resumo.appendChild(card);
 });
 
-// Resumo por turma
 let tabelaTurmas=document.getElementById('tabelaProgressoTurmas');
 
 if(!tabelaTurmas){
@@ -674,7 +1375,6 @@ d.progressoTurmas.forEach(x=>{
   tabelaTurmas.appendChild(tr);
 });
 
-// Detalhamento por componente - tabela existente
 d.progresso.forEach(x=>{
   const tr=document.createElement('tr');
 
@@ -696,7 +1396,6 @@ d.progresso.forEach(x=>{
   tp.appendChild(tr);
 });
 
-// Acompanhamento individual por professor
 const tprof=document.getElementById('tabelaProfessores');
 const tdet=document.getElementById('tabelaDetalheProfessores');
 const tseml=document.getElementById('tabelaSemLancamento');
@@ -722,10 +1421,10 @@ const contagem={
  emDia:listaProfessores.filter(p=>Number(p.percentual||0)>=80).length
 };
 [
- ['Sem lançamentos',contagem.sem,'#FCE4E4','#9C0006'],
- ['Atenção prioritária',contagem.prioridade,'#FCE4E4','#9C0006'],
- ['Atenção',contagem.atencao,'#FFF2CC','#7F6000'],
- ['Em dia',contagem.emDia,'#E2F0D9','#006100']
+ ['Sem lançamentos',contagem.sem,'#fdeeee','#9e222d'],
+ ['Atenção prioritária',contagem.prioridade,'#fdeeee','#9e222d'],
+ ['Atenção',contagem.atencao,'#fff6e5','#8f5b0c'],
+ ['Em dia',contagem.emDia,'#e8f5ee','#146c43']
 ].forEach(item=>{
  const card=document.createElement('div');
  card.style.cssText='border:1px solid var(--line);border-radius:9px;padding:12px;background:'+item[2]+';color:'+item[3];
@@ -900,4 +1599,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  const f=document.getElementById('filtroEstudantesGestao');
  if(f)f.addEventListener('keydown',e=>{if(e.key==='Enter')carregarEstudantesGestao();});
 });
-</script></body></html>
+</script>
+</body>
+</html>
