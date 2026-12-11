@@ -623,7 +623,7 @@
           <small>SITUAÇÃO ESCOLAR</small><br>
           <b id="situacao"></b>
         </div>
-        <h2>Componentes que exigem atenção</h2>
+        <h2>Resultado por componente curricular</h2>
         <div id="componentes"></div>
         <p id="orientacao" class="intro"></p>
         <div class="actions">
@@ -918,22 +918,60 @@ function trocar(area){
  if(area==='gestao') carregarPainelGestao();
 }
 function aviso(id,txt,tipo='error'){const e=document.getElementById(id);e.textContent=txt;e.className='notice '+tipo;e.style.display='block'}
-function consultar(ev){
- ev.preventDefault();const b=document.getElementById('btnConsulta');b.disabled=true;b.textContent='CONSULTANDO...';
- document.getElementById('msgAluno').style.display='none';document.getElementById('resultado').classList.add('hidden');
- google.script.run.withSuccessHandler(d=>{
-  b.disabled=false;b.textContent='CONSULTAR RESULTADO';
-  if(!d||!d.ok){aviso('msgAluno',d?.mensagem||'Não foi possível consultar.');return}
-  document.getElementById('resultado').classList.remove('hidden');
-  document.getElementById('nome').textContent=d.estudante;document.getElementById('turma').textContent='Turma: '+d.turma;
-  document.getElementById('ano').textContent='Ano letivo: '+d.ano;document.getElementById('situacao').textContent=d.situacaoTexto;
-  document.getElementById('faixa').className='status '+d.situacao.toLowerCase();
-  const box=document.getElementById('componentes');box.replaceChildren();
-  if(!d.componentesPendentes.length){const p=document.createElement('p');p.className='notice success';p.style.display='block';p.textContent='Não há componentes curriculares pendentes.';box.appendChild(p)}
-  d.componentesPendentes.forEach(c=>{const p=document.createElement('p');p.textContent=c.nome+' — '+c.situacao;box.appendChild(p)});
-  document.getElementById('orientacao').textContent=d.orientacao||'Procure a escola em caso de dúvidas.';
- }).withFailureHandler(()=>{b.disabled=false;b.textContent='CONSULTAR RESULTADO';aviso('msgAluno','Falha temporária. Tente novamente mais tarde.')})
- .consultarResultado(document.getElementById('siaep').value,document.getElementById('nascimento').value);
+function consultar(ev) {
+  ev.preventDefault();
+  const b = document.getElementById('btnConsulta');
+  b.disabled = true;
+  b.textContent = 'CONSULTANDO...';
+  document.getElementById('msgAluno').style.display = 'none';
+  document.getElementById('resultado').classList.add('hidden');
+  google.script.run.withSuccessHandler(d => {
+    b.disabled = false;
+    b.textContent = 'CONSULTAR RESULTADO';
+    if (!d || !d.ok) { aviso('msgAluno', d?.mensagem || 'Não foi possível consultar.'); return; }
+    document.getElementById('resultado').classList.remove('hidden');
+    document.getElementById('nome').textContent = d.estudante;
+    document.getElementById('turma').textContent = 'Turma: ' + d.turma;
+    document.getElementById('ano').textContent = 'Ano letivo: ' + d.ano;
+    document.getElementById('situacao').textContent = d.situacaoTexto;
+    document.getElementById('faixa').className = 'status ' + d.situacao.toLowerCase();
+
+    const lista = d.componentes || d.componentesPendentes || [];
+    const box = document.getElementById('componentes');
+    box.replaceChildren();
+    if (!lista.length) {
+      const p = document.createElement('p');
+      p.className = 'notice success';
+      p.style.display = 'block';
+      p.textContent = 'Nenhum componente avaliativo encontrado para esta turma.';
+      box.appendChild(p);
+    }
+    lista.forEach(c => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;';
+      const nomeSpan = document.createElement('span');
+      nomeSpan.style.fontWeight = '600';
+      nomeSpan.textContent = c.nome;
+      const badge = document.createElement('span');
+      const st = String(c.status || '').toUpperCase();
+      badge.textContent = c.situacao;
+      badge.style.cssText = 'font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;' + (
+        st === 'APROVADO'
+          ? 'background:var(--green-bg,#e8f5ee);color:var(--green,#146c43);'
+          : st === 'PENDENTE'
+            ? 'background:var(--red-bg,#fdeeee);color:var(--red,#9e222d);'
+            : 'background:var(--amber-bg,#fff6e5);color:var(--amber,#8f5b0c);'
+      );
+      row.append(nomeSpan, badge);
+      box.appendChild(row);
+    });
+
+    document.getElementById('orientacao').textContent = d.orientacao || 'Procure a escola em caso de dúvidas.';
+  }).withFailureHandler(() => {
+    b.disabled = false;
+    b.textContent = 'CONSULTAR RESULTADO';
+    aviso('msgAluno', 'Falha temporária. Tente novamente mais tarde.');
+  }).consultarResultado(document.getElementById('siaep').value, document.getElementById('nascimento').value);
 }
 function novaConsulta(){document.getElementById('resultado').classList.add('hidden');document.getElementById('siaep').value='';document.getElementById('nascimento').value='';}
 
