@@ -1472,6 +1472,8 @@ function filtrarTabelaProfessores() {
   const status = document.getElementById('filtroStatusProf').value;
 
   const lista = (d.progressoProfessores || []).filter(p => {
+  if (Number(p.quantidadeComponentes || 0) === 0 || Number(p.lancamentosEsperados || 0) === 0) return false;
+  const pct = Number(p.percentual || 0);
     const pct = Number(p.percentual || 0);
     if (status === 'PENDENTES' && pct >= 80) return false;
     if (status === 'ZERO' && pct > 0) return false;
@@ -1639,7 +1641,7 @@ notaPrev.textContent = d.estudantesParciais > 0
     selProfDet.replaceChildren();
     const opProf0 = document.createElement('option'); opProf0.value = ''; opProf0.textContent = 'Todos os professores'; selProfDet.appendChild(opProf0);
 
-    const listaProfessores = d.progressoProfessores || [];
+    const listaProfessores = (d.progressoProfessores || []).filter(p => Number(p.quantidadeComponentes || 0) > 0 && Number(p.lancamentosEsperados || 0) > 0);
     listaProfessores.forEach(p => {
       const o = document.createElement('option'); o.value = p.email; o.textContent = p.professor; selProfDet.appendChild(o);
     });
