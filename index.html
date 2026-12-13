@@ -1521,8 +1521,17 @@ function carregarPainelGestao() {
     document.getElementById('kRegistros').textContent = d.totais.registrosResultado;
     document.getElementById('statusPublicacao').textContent = d.consultasLiberadas ? 'CONSULTAS LIBERADAS' : 'CONSULTAS BLOQUEADAS';
 
-    const sg = document.getElementById('situacoesGestao'); sg.replaceChildren();
-    const nomes = { APROVADO: 'Aprovados', APROVADO_CONSELHO: 'Aprovados pelo Conselho', APROVADO_COM_PENDENCIA: 'Aprovados com pendência', PROVA_FINAL: 'Aguardando prova final', EM_APURACAO: 'Em apuração', RETIDO: 'Retidos' };
+const sg = document.getElementById('situacoesGestao'); sg.replaceChildren();
+let notaPrev = document.getElementById('notaPreviaSituacao');
+if (!notaPrev) {
+  notaPrev = document.createElement('p');
+  notaPrev.id = 'notaPreviaSituacao';
+  notaPrev.className = 'intro';
+  sg.parentElement.insertBefore(notaPrev, sg);
+}
+notaPrev.textContent = d.estudantesParciais > 0
+  ? 'Prévia parcial baseada apenas nas médias já lançadas (' + d.estudantesParciais + ' estudante(s) ainda aguardam notas em algum componente).'
+  : 'Consolidado final com 100% das médias lançadas.';    const nomes = { APROVADO: 'Aprovados', APROVADO_CONSELHO: 'Aprovados pelo Conselho', APROVADO_COM_PENDENCIA: 'Aprovados com pendência', PROVA_FINAL: 'Aguardando prova final', EM_APURACAO: 'Em apuração', RETIDO: 'Retidos' };
     Object.keys(nomes).forEach(k => {
       const b = document.createElement('div'); b.className = 'status'; b.style.margin = '0';
       const small = document.createElement('small'); small.textContent = nomes[k].toUpperCase();
