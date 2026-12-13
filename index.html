@@ -1016,32 +1016,66 @@ function consultar(ev) {
     const lista = d.componentes || d.componentesPendentes || [];
     const box = document.getElementById('componentes');
     box.replaceChildren();
+
     if (!lista.length) {
       const p = document.createElement('p');
       p.className = 'notice success';
       p.style.display = 'block';
       p.textContent = 'Nenhum componente avaliativo encontrado para esta turma.';
       box.appendChild(p);
+    } else {
+      const wrap = document.createElement('div');
+      wrap.style.overflowX = 'auto';
+      const table = document.createElement('table');
+      const thead = document.createElement('thead');
+      const trHead = document.createElement('tr');
+      ['Componente curricular', 'Média anual', 'Prova final', 'Nota final', 'Situação'].forEach(col => {
+        const th = document.createElement('th');
+        th.textContent = col;
+        trHead.appendChild(th);
+      });
+      thead.appendChild(trHead);
+      table.appendChild(thead);
+
+      const tbody = document.createElement('tbody');
+      lista.forEach(c => {
+        const tr = document.createElement('tr');
+
+        const tdNome = document.createElement('td');
+        tdNome.style.fontWeight = '600';
+        tdNome.textContent = c.nome;
+
+        const tdMedia = document.createElement('td');
+        tdMedia.textContent = c.mediaAnual || '—';
+
+        const tdPf = document.createElement('td');
+        tdPf.textContent = c.provaFinal || '—';
+
+        const tdFinal = document.createElement('td');
+        tdFinal.style.fontWeight = '800';
+        tdFinal.style.color = 'var(--navy)';
+        tdFinal.textContent = c.notaFinal || '—';
+
+        const tdSit = document.createElement('td');
+        const badge = document.createElement('span');
+        const st = String(c.status || '').toUpperCase();
+        badge.textContent = c.situacao;
+        badge.style.cssText = 'display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;' + (
+          st === 'APROVADO'
+            ? 'background:var(--green-bg,#e8f5ee);color:var(--green,#146c43);'
+            : st === 'PENDENTE'
+              ? 'background:var(--red-bg,#fdeeee);color:var(--red,#9e222d);'
+              : 'background:var(--amber-bg,#fff6e5);color:var(--amber,#8f5b0c);'
+        );
+        tdSit.appendChild(badge);
+
+        tr.append(tdNome, tdMedia, tdPf, tdFinal, tdSit);
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      box.appendChild(wrap);
     }
-    lista.forEach(c => {
-      const row = document.createElement('div');
-      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;';
-      const nomeSpan = document.createElement('span');
-      nomeSpan.style.fontWeight = '600';
-      nomeSpan.textContent = c.nome;
-      const badge = document.createElement('span');
-      const st = String(c.status || '').toUpperCase();
-      badge.textContent = c.situacao;
-      badge.style.cssText = 'font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;' + (
-        st === 'APROVADO'
-          ? 'background:var(--green-bg,#e8f5ee);color:var(--green,#146c43);'
-          : st === 'PENDENTE'
-            ? 'background:var(--red-bg,#fdeeee);color:var(--red,#9e222d);'
-            : 'background:var(--amber-bg,#fff6e5);color:var(--amber,#8f5b0c);'
-      );
-      row.append(nomeSpan, badge);
-      box.appendChild(row);
-    });
 
     document.getElementById('orientacao').textContent = d.orientacao || 'Procure a escola em caso de dúvidas.';
   }).withFailureHandler(() => {
@@ -1049,8 +1083,7 @@ function consultar(ev) {
     b.textContent = 'CONSULTAR RESULTADO';
     aviso('msgAluno', 'Falha temporária. Tente novamente mais tarde.');
   }).consultarResultado(document.getElementById('siaep').value, document.getElementById('nascimento').value);
-}
-function novaConsulta(){document.getElementById('resultado').classList.add('hidden');document.getElementById('siaep').value='';document.getElementById('nascimento').value='';}
+}function novaConsulta(){document.getElementById('resultado').classList.add('hidden');document.getElementById('siaep').value='';document.getElementById('nascimento').value='';}
 
 function preencherContextoProfessor(d) {
   contexto = d;
