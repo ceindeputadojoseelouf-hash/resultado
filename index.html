@@ -583,7 +583,7 @@
     }
 
     @media print {
-      .top-bar, .tabs, button, .foot, footer.site-footer {
+      .top-bar, .tabs, .subtabs, .no-print, button, .foot, footer.site-footer {
         display: none !important;
       }
       header {
@@ -726,6 +726,7 @@
         <button type="button" id="subBtnVisao" class="active" onclick="trocarSubGestao('Visao')">Visão geral</button>
         <button type="button" id="subBtnTurmas" onclick="trocarSubGestao('Turmas')">Por turma</button>
         <button type="button" id="subBtnProfs" onclick="trocarSubGestao('Profs')">Por professor</button>
+        <button type="button" id="subBtnProvaFinal" onclick="trocarSubGestao('ProvaFinal')">Prova final</button>
         <button type="button" id="subBtnCadastros" onclick="trocarSubGestao('Cadastros')">Cadastros e atribuições</button>
         <button type="button" id="subBtnAuditoria" onclick="trocarSubGestao('Auditoria')">Auditoria</button>
       </div>
@@ -885,7 +886,56 @@
         </details>
       </div>
 
-      <!-- SUB-ABA 4: CADASTROS E ATRIBUIÇÕES -->
+      <!-- SUB-ABA 4: ESTUDANTES EM PROVA FINAL -->
+      <div id="gestaoSecProvaFinal" class="gestao-subsec hidden">
+        <div id="resumoProvaFinal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:16px"></div>
+
+        <div class="panel" style="box-shadow:none">
+          <div class="actions" style="justify-content:space-between;align-items:center">
+            <div>
+              <h2>Estudantes em prova final por série e componente</h2>
+              <p class="intro" style="margin-bottom:0">Considera estudantes ativos com média anual inferior a 6,0 nos componentes avaliativos.</p>
+            </div>
+            <div class="actions no-print">
+              <button type="button" style="margin-top:0" onclick="exportarProvaFinalCSV()">EXPORTAR CSV (EXCEL)</button>
+              <button type="button" style="margin-top:0;background:#586b7e" onclick="window.print()">IMPRIMIR LISTAGEM</button>
+            </div>
+          </div>
+
+          <div class="no-print" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 18px">
+            <div>
+              <label for="filtroPfSerie" style="margin-top:0">Série</label>
+              <select id="filtroPfSerie" onchange="atualizarOpcoesProvaFinal(); renderizarListaProvaFinal()">
+                <option value="">Todas as séries</option>
+              </select>
+            </div>
+            <div>
+              <label for="filtroPfComponente" style="margin-top:0">Componente curricular</label>
+              <select id="filtroPfComponente" onchange="renderizarListaProvaFinal()">
+                <option value="">Todos os componentes</option>
+              </select>
+            </div>
+            <div>
+              <label for="filtroPfTurma" style="margin-top:0">Turma</label>
+              <select id="filtroPfTurma" onchange="renderizarListaProvaFinal()">
+                <option value="">Todas as turmas</option>
+              </select>
+            </div>
+            <div>
+              <label for="filtroPfStatus" style="margin-top:0">Situação da prova final</label>
+              <select id="filtroPfStatus" onchange="renderizarListaProvaFinal()">
+                <option value="TODOS">Todos que ficaram de PF</option>
+                <option value="AGUARDANDO">Somente aguardando nota da PF</option>
+                <option value="LANCADOS">Já com nota de PF lançada</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="listaProvaFinalAgrupada"></div>
+        </div>
+      </div>
+
+      <!-- SUB-ABA 5: CADASTROS E ATRIBUIÇÕES -->
       <div id="gestaoSecCadastros" class="gestao-subsec hidden">
         <div class="panel" style="box-shadow:none">
           <h2>Gerenciar atribuições docentes</h2>
@@ -943,7 +993,7 @@
         </details>
       </div>
 
-      <!-- SUB-ABA 5: AUDITORIA -->
+      <!-- SUB-ABA 6: AUDITORIA -->
       <div id="gestaoSecAuditoria" class="gestao-subsec hidden">
         <div class="panel" style="box-shadow:none">
           <h2>Últimas alterações de notas</h2>
@@ -1585,7 +1635,7 @@ function validarImportacaoEstudantesUI() {
 }
 
 function trocarSubGestao(sec) {
-  ['Visao', 'Turmas', 'Profs', 'Cadastros', 'Auditoria'].forEach(nome => {
+  ['Visao', 'Turmas', 'Profs', 'ProvaFinal', 'Cadastros', 'Auditoria'].forEach(nome => {
     document.getElementById('gestaoSec' + nome).classList.toggle('hidden', nome !== sec);
     document.getElementById('subBtn' + nome).classList.toggle('active', nome === sec);
   });
@@ -1709,6 +1759,238 @@ function renderizarDetalheProfessor() {
         tdet.appendChild(linha);
       });
     });
+}
+
+function inicializarFiltrosProvaFinal(lista) {
+  const selSerie = document.getElementById('filtroPfSerie');
+  if (!selSerie) return;
+  const serieAtual = selSerie.value;
+  selSerie.replaceChildren();
+  const op0 = document.createElement('option');
+  op0.value = '';
+  op0.textContent = 'Todas as séries';
+  selSerie.appendChild(op0);
+
+  const series = [...new Set(lista.map(x => x.serie).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  series.forEach(s => {
+    const o = document.createElement('option');
+    o.value = s;
+    o.textContent = s;
+    selSerie.appendChild(o);
+  });
+  if (serieAtual && series.includes(serieAtual)) selSerie.value = serieAtual;
+  atualizarOpcoesProvaFinal();
+}
+
+function atualizarOpcoesProvaFinal() {
+  const lista = window.dadosAcompanhamentoProfessores?.provaFinalLista || [];
+  const serieSel = document.getElementById('filtroPfSerie').value;
+  const base = serieSel ? lista.filter(x => x.serie === serieSel) : lista;
+
+  const selComp = document.getElementById('filtroPfComponente');
+  const compAtual = selComp.value;
+  selComp.replaceChildren();
+  const oc0 = document.createElement('option');
+  oc0.value = '';
+  oc0.textContent = 'Todos os componentes';
+  selComp.appendChild(oc0);
+  const comps = [...new Set(base.map(x => x.componente).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  comps.forEach(c => {
+    const o = document.createElement('option');
+    o.value = c;
+    o.textContent = c;
+    selComp.appendChild(o);
+  });
+  if (compAtual && comps.includes(compAtual)) selComp.value = compAtual;
+
+  const selTurma = document.getElementById('filtroPfTurma');
+  const turmaAtual = selTurma.value;
+  selTurma.replaceChildren();
+  const ot0 = document.createElement('option');
+  ot0.value = '';
+  ot0.textContent = 'Todas as turmas';
+  selTurma.appendChild(ot0);
+  const turmas = [...new Set(base.map(x => x.turma).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  turmas.forEach(t => {
+    const o = document.createElement('option');
+    o.value = t;
+    o.textContent = t;
+    selTurma.appendChild(o);
+  });
+  if (turmaAtual && turmas.includes(turmaAtual)) selTurma.value = turmaAtual;
+}
+
+function obterProvaFinalFiltrada() {
+  const lista = window.dadosAcompanhamentoProfessores?.provaFinalLista || [];
+  const serie = document.getElementById('filtroPfSerie').value;
+  const comp = document.getElementById('filtroPfComponente').value;
+  const turma = document.getElementById('filtroPfTurma').value;
+  const status = document.getElementById('filtroPfStatus').value;
+
+  return lista.filter(x => {
+    if (serie && x.serie !== serie) return false;
+    if (comp && x.componente !== comp) return false;
+    if (turma && x.turma !== turma) return false;
+    if (status === 'AGUARDANDO' && x.statusPf !== 'AGUARDANDO') return false;
+    if (status === 'LANCADOS' && x.statusPf === 'AGUARDANDO') return false;
+    return true;
+  });
+}
+
+function renderizarListaProvaFinal() {
+  const container = document.getElementById('listaProvaFinalAgrupada');
+  const resumo = document.getElementById('resumoProvaFinal');
+  if (!container || !resumo) return;
+
+  const filtrados = obterProvaFinalFiltrada();
+  const alunosUnicos = new Set(filtrados.map(x => x.codigo)).size;
+  const aguardando = filtrados.filter(x => x.statusPf === 'AGUARDANDO').length;
+  const compsUnicos = new Set(filtrados.map(x => x.serie + '|' + x.componente)).size;
+
+  resumo.replaceChildren();
+  [
+    ['Ocorrências em PF', filtrados.length],
+    ['Estudantes distintos', alunosUnicos],
+    ['Aguardando nota PF', aguardando],
+    ['Componentes por série', compsUnicos]
+  ].forEach(([titulo, valor]) => {
+    const card = document.createElement('div');
+    card.className = 'status';
+    card.style.margin = '0';
+    const t = document.createElement('small');
+    t.textContent = titulo.toUpperCase();
+    const v = document.createElement('b');
+    v.textContent = valor;
+    card.append(t, v);
+    resumo.appendChild(card);
+  });
+
+  container.replaceChildren();
+  if (!filtrados.length) {
+    const p = document.createElement('p');
+    p.className = 'notice info';
+    p.style.display = 'block';
+    p.textContent = 'Nenhum estudante encontrado em prova final para os filtros selecionados.';
+    container.appendChild(p);
+    return;
+  }
+
+  const porSerie = new Map();
+  filtrados.forEach(item => {
+    if (!porSerie.has(item.serie)) porSerie.set(item.serie, new Map());
+    const mapaComp = porSerie.get(item.serie);
+    if (!mapaComp.has(item.componente)) mapaComp.set(item.componente, []);
+    mapaComp.get(item.componente).push(item);
+  });
+
+  porSerie.forEach((mapaComp, serie) => {
+    const blocoSerie = document.createElement('div');
+    blocoSerie.style.cssText = 'margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;';
+
+    const headerSerie = document.createElement('div');
+    headerSerie.style.cssText = 'background:var(--navy);color:#fff;padding:11px 16px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;align-items:center;';
+    const totalSerie = Array.from(mapaComp.values()).reduce((s, arr) => s + arr.length, 0);
+    const spanSerie = document.createElement('span');
+    spanSerie.textContent = serie.toUpperCase();
+    const spanTotal = document.createElement('span');
+    spanTotal.style.cssText = 'font-size:12px;font-weight:600;opacity:0.9';
+    spanTotal.textContent = totalSerie + ' registro(s)';
+    headerSerie.append(spanSerie, spanTotal);
+    blocoSerie.appendChild(headerSerie);
+
+    mapaComp.forEach((itens, componente) => {
+      const subBox = document.createElement('div');
+      subBox.style.cssText = 'padding:14px 16px;border-top:1px solid var(--line);';
+
+      const profs = [...new Set(itens.map(x => x.professor).filter(Boolean))].join(', ');
+      const titComp = document.createElement('div');
+      titComp.style.cssText = 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;';
+
+      const leftStrong = document.createElement('strong');
+      leftStrong.style.cssText = 'color:var(--navy);font-size:14.5px';
+      leftStrong.textContent = componente + ' (' + itens.length + ' estudante(s))';
+
+      const rightProf = document.createElement('span');
+      rightProf.className = 'meta';
+      rightProf.textContent = 'Professor(es): ' + profs;
+
+      titComp.append(leftStrong, rightProf);
+      subBox.appendChild(titComp);
+
+      const wrap = document.createElement('div');
+      wrap.style.overflowX = 'auto';
+      const table = document.createElement('table');
+      table.style.marginTop = '6px';
+      table.innerHTML = '<thead><tr><th>Estudante</th><th>Turma</th><th>Média anual</th><th>Nota PF</th><th>Situação</th></tr></thead>';
+      const tbody = document.createElement('tbody');
+
+      itens.forEach(st => {
+        const tr = document.createElement('tr');
+        const tdNome = document.createElement('td');
+        tdNome.style.fontWeight = '600';
+        tdNome.textContent = st.estudante;
+
+        const tdTurma = document.createElement('td');
+        tdTurma.textContent = st.turma;
+
+        const tdMedia = document.createElement('td');
+        tdMedia.textContent = st.mediaAnual || '—';
+
+        const tdPf = document.createElement('td');
+        tdPf.textContent = st.notaProvaFinal || '—';
+
+        const tdSit = document.createElement('td');
+        const badge = document.createElement('span');
+        badge.style.cssText = 'display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;' + (
+          st.statusPf === 'APROVADO_PF'
+            ? 'background:var(--green-bg);color:var(--green);'
+            : st.statusPf === 'RETIDO_PF'
+              ? 'background:var(--red-bg);color:var(--red);'
+              : 'background:var(--amber-bg);color:var(--amber);'
+        );
+        badge.textContent = st.statusPf === 'APROVADO_PF'
+          ? 'Aprovado na PF'
+          : st.statusPf === 'RETIDO_PF'
+            ? 'Abaixo de 6,0 na PF'
+            : 'Aguardando PF';
+        tdSit.appendChild(badge);
+
+        tr.append(tdNome, tdTurma, tdMedia, tdPf, tdSit);
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      subBox.appendChild(wrap);
+      blocoSerie.appendChild(subBox);
+    });
+
+    container.appendChild(blocoSerie);
+  });
+}
+
+function exportarProvaFinalCSV() {
+  const filtrados = obterProvaFinalFiltrada();
+  if (!filtrados.length) {
+    aviso('gestaoMsg', 'Não há registros de prova final para exportar com o filtro atual.', 'info');
+    return;
+  }
+  const linhas = [[
+    'Série', 'Componente Curricular', 'Turma', 'Estudante',
+    'Média Anual', 'Nota Prova Final', 'Situação', 'Professor(es)'
+  ]];
+  filtrados.forEach(x => linhas.push([
+    x.serie,
+    x.componente,
+    x.turma,
+    x.estudante,
+    x.mediaAnual,
+    x.notaProvaFinal,
+    x.statusPf === 'APROVADO_PF' ? 'Aprovado na PF' : x.statusPf === 'RETIDO_PF' ? 'Abaixo de 6,0 na PF' : 'Aguardando PF',
+    x.professor
+  ]));
+  baixarCSVElouf('Listagem_Prova_Final_por_Serie_e_Componente.csv', linhas);
+  aviso('gestaoMsg', 'Listagem de prova final exportada com sucesso.', 'success');
 }
 
 function carregarPainelGestao() {
@@ -1879,6 +2161,9 @@ function carregarPainelGestao() {
         .forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
       ta.appendChild(tr);
     });
+
+    inicializarFiltrosProvaFinal(d.provaFinalLista || []);
+    renderizarListaProvaFinal();
 
     aviso('gestaoMsg', 'Painel atualizado.', 'success');
     carregarRegistrosAcompanhamentoGestao();
