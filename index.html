@@ -34,9 +34,7 @@
       --slate-bg: #f1f5f9;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -110,50 +108,12 @@
       line-height: 1;
     }
 
-    .logo-fallback-crest span {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
-
-    .logo-fallback-crest small {
-      font-size: 8px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: var(--accent-red);
-      margin-top: 2px;
-    }
-
-    .brand-titles {
-      min-width: 0;
-    }
-
-    .brand-eyebrow {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: #cfe2f7;
-      margin-bottom: 4px;
-    }
-
-    .brand-titles strong {
-      display: block;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-      line-height: 1.25;
-      color: #ffffff;
-    }
-
-    .brand-titles small {
-      display: block;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.85);
-      margin-top: 4px;
-      font-weight: 500;
-    }
+    .logo-fallback-crest span { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+    .logo-fallback-crest small { font-size: 8px; font-weight: 700; letter-spacing: 0.8px; color: var(--accent-red); margin-top: 2px; }
+    .brand-titles { min-width: 0; }
+    .brand-eyebrow { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: #cfe2f7; margin-bottom: 4px; }
+    .brand-titles strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.25; color: #ffffff; }
+    .brand-titles small { display: block; font-size: 12px; color: rgba(255, 255, 255, 0.85); margin-top: 4px; font-weight: 500; }
 
     .brand-logos-right {
       display: flex;
@@ -188,28 +148,10 @@
       line-height: 1.2;
     }
 
-    .gov-badge-fallback b {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--navy);
-    }
+    .gov-badge-fallback b { font-size: 11px; font-weight: 800; letter-spacing: 0.4px; color: var(--navy); }
+    .gov-badge-fallback span { font-size: 9.5px; font-weight: 700; color: var(--accent-red); text-transform: uppercase; letter-spacing: 0.5px; }
 
-    .gov-badge-fallback span {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--accent-red);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    main {
-      max-width: 1080px;
-      width: 100%;
-      margin: 24px auto;
-      padding: 0 16px;
-      flex: 1;
-    }
+    main { max-width: 1080px; width: 100%; margin: 24px auto; padding: 0 16px; flex: 1; }
 
     .tabs {
       display: flex;
@@ -234,15 +176,8 @@
       transition: all 0.18s ease;
     }
 
-    .tabs button:hover:not(.active) {
-      background: rgba(255, 255, 255, 0.6);
-    }
-
-    .tabs button.active {
-      background: var(--navy);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(11, 46, 89, 0.25);
-    }
+    .tabs button:hover:not(.active) { background: rgba(255, 255, 255, 0.6); }
+    .tabs button.active { background: var(--navy); color: #ffffff; box-shadow: 0 2px 8px rgba(11, 46, 89, 0.25); }
 
     .subtabs {
       display: flex;
@@ -262,11 +197,7 @@
       border: 1px solid var(--line);
     }
 
-    .subtabs button.active {
-      background: var(--navy);
-      color: #ffffff;
-      border-color: var(--navy);
-    }
+    .subtabs button.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
 
     .pbar {
       width: 100%;
@@ -280,44 +211,14 @@
       margin-right: 6px;
     }
 
-    .pbar > span {
-      display: block;
-      height: 100%;
-      background: var(--green);
-    }
+    .pbar > span { display: block; height: 100%; background: var(--green); }
+    .btn-mini { margin: 0; padding: 6px 10px; font-size: 11px; white-space: nowrap; }
+    .btn-purple { background: var(--purple); }
+    .btn-purple:hover:not(:disabled) { background: #3d247a; }
+    .btn-danger { background: var(--red); }
+    .btn-danger:hover:not(:disabled) { background: #7d1922; }
 
-    .btn-mini {
-      margin: 0;
-      padding: 6px 10px;
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    .btn-purple {
-      background: var(--purple);
-    }
-
-    .btn-purple:hover:not(:disabled) {
-      background: #3d247a;
-    }
-
-    .btn-danger {
-      background: var(--red);
-    }
-
-    .btn-danger:hover:not(:disabled) {
-      background: #7d1922;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
     .b-green { background: var(--green-bg); color: var(--green); }
     .b-blue { background: var(--blue-soft); color: var(--blue); }
     .b-teal { background: var(--teal-bg); color: var(--teal); }
@@ -335,38 +236,11 @@
       margin-bottom: 18px;
     }
 
-    main > .panel {
-      border-top: 4px solid var(--navy);
-    }
-
-    h1 {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--navy);
-      margin: 0 0 6px;
-      letter-spacing: -0.3px;
-    }
-
-    h2 {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 0 0 12px;
-    }
-
-    h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 0 0 8px;
-    }
-
-    .intro, .muted {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.55;
-      margin-top: 0;
-    }
+    main > .panel { border-top: 4px solid var(--navy); }
+    h1 { font-size: 22px; font-weight: 800; color: var(--navy); margin: 0 0 6px; letter-spacing: -0.3px; }
+    h2 { font-size: 17px; font-weight: 700; color: var(--navy); margin: 0 0 12px; }
+    h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin: 0 0 8px; }
+    .intro, .muted { color: var(--muted); font-size: 14px; line-height: 1.55; margin-top: 0; }
 
     label {
       display: block;
@@ -411,22 +285,10 @@
       transition: background 0.15s ease, transform 0.1s ease;
     }
 
-    button:hover:not(:disabled) {
-      background: var(--blue);
-    }
-
-    button:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .primary {
-      width: 100%;
-    }
+    button:hover:not(:disabled) { background: var(--blue); }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .primary { width: 100%; }
 
     .notice {
       padding: 12px 14px;
@@ -438,27 +300,10 @@
       border-left: 4px solid transparent;
     }
 
-    .error {
-      background: var(--red-bg);
-      color: var(--red);
-      border-left-color: var(--red);
-    }
-
-    .info {
-      background: var(--blue-soft);
-      color: var(--navy);
-      border-left-color: var(--blue);
-    }
-
-    .success {
-      background: var(--green-bg);
-      color: var(--green);
-      border-left-color: var(--green);
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .error { background: var(--red-bg); color: var(--red); border-left-color: var(--red); }
+    .info { background: var(--blue-soft); color: var(--navy); border-left-color: var(--blue); }
+    .success { background: var(--green-bg); color: var(--green); border-left-color: var(--green); }
+    .hidden { display: none !important; }
 
     .student {
       background: #f8fafc;
@@ -469,12 +314,7 @@
       margin-bottom: 16px;
     }
 
-    .meta {
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-    }
+    .meta { color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: 0.3px; }
 
     .status {
       padding: 16px 18px;
@@ -484,111 +324,26 @@
       border: 1px solid rgba(11, 46, 89, 0.1);
     }
 
-    .status b {
-      font-size: 20px;
-      font-weight: 800;
-    }
+    .status b { font-size: 20px; font-weight: 800; }
+    .status small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 4px; opacity: 0.85; }
+    .aprovado, .aprovado_conselho { background: var(--green-bg); color: var(--green); border-color: rgba(20, 108, 67, 0.25); }
+    .prova_final, .aprovado_com_pendencia, .em_apuracao { background: var(--amber-bg); color: var(--amber); border-color: rgba(143, 91, 12, 0.25); }
+    .retido { background: var(--red-bg); color: var(--red); border-color: rgba(158, 34, 45, 0.25); }
 
-    .status small {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
-      opacity: 0.85;
-    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    th { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--navy); background: #f4f7fa; border-top: 1px solid var(--line); }
+    tbody tr:hover { background: #f9fbfd; }
+    td.num, th.num { text-align: center; white-space: nowrap; }
+    td input { min-width: 90px; padding: 8px 10px; }
 
-    .aprovado, .aprovado_conselho {
-      background: var(--green-bg);
-      color: var(--green);
-      border-color: rgba(20, 108, 67, 0.25);
-    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .actions button { width: auto; }
+    .save-one { margin: 0; padding: 8px 12px; font-size: 11.5px; white-space: nowrap; }
+    .detail-list { font-size: 12px; line-height: 1.45; color: var(--muted); }
+    .detail-list div + div { margin-top: 3px; }
 
-    .prova_final, .aprovado_com_pendencia, .em_apuracao {
-      background: var(--amber-bg);
-      color: var(--amber);
-      border-color: rgba(143, 91, 12, 0.25);
-    }
-
-    .retido {
-      background: var(--red-bg);
-      color: var(--red);
-      border-color: rgba(158, 34, 45, 0.25);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 13px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: middle;
-    }
-
-    th {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--navy);
-      background: #f4f7fa;
-      border-top: 1px solid var(--line);
-    }
-
-    tbody tr:hover {
-      background: #f9fbfd;
-    }
-
-    td.num, th.num {
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    td input {
-      min-width: 90px;
-      padding: 8px 10px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .actions button {
-      width: auto;
-    }
-
-    .save-one {
-      margin: 0;
-      padding: 8px 12px;
-      font-size: 11.5px;
-      white-space: nowrap;
-    }
-
-    .detail-list {
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--muted);
-    }
-
-    .detail-list div + div {
-      margin-top: 3px;
-    }
-
-    .foot {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      margin: 18px 0 0;
-      padding-top: 12px;
-      border-top: 1px dashed var(--line);
-    }
+    .foot { text-align: center; color: var(--muted); font-size: 12px; margin: 18px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); }
 
     .modal-backdrop {
       position: fixed;
@@ -611,72 +366,25 @@
       border-top: 4px solid var(--purple);
     }
 
-    .modal-box h3 {
-      margin: 0 0 6px;
-      font-size: 17px;
-      color: var(--navy);
-    }
+    .modal-box h3 { margin: 0 0 6px; font-size: 17px; color: var(--navy); }
 
-    footer.site-footer {
-      background: #ffffff;
-      border-top: 1px solid var(--line);
-      padding: 18px 16px;
-      margin-top: 28px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .footer-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .footer-inner strong {
-      color: var(--navy);
-      font-size: 12.5px;
-    }
+    footer.site-footer { background: #ffffff; border-top: 1px solid var(--line); padding: 18px 16px; margin-top: 28px; color: var(--muted); font-size: 12px; }
+    .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .footer-inner strong { color: var(--navy); font-size: 12.5px; }
 
     @media (max-width: 720px) {
-      .brand {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .brand-logos-right {
-        width: 100%;
-        justify-content: flex-start;
-      }
-      .panel {
-        padding: 18px;
-      }
-      h1 {
-        font-size: 20px;
-      }
-      table {
-        font-size: 12px;
-      }
-      th, td {
-        padding: 8px 6px;
-      }
+      .brand { flex-direction: column; align-items: flex-start; }
+      .brand-logos-right { width: 100%; justify-content: flex-start; }
+      .panel { padding: 18px; }
+      h1 { font-size: 20px; }
+      table { font-size: 12px; }
+      th, td { padding: 8px 6px; }
     }
 
     @media print {
-      .top-bar, .tabs, .subtabs, .no-print, .modal-backdrop, button, .foot, footer.site-footer {
-        display: none !important;
-      }
-      header {
-        background: #0b2e59 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .panel {
-        box-shadow: none;
-        border: 1px solid #ccc;
-      }
+      .top-bar, .tabs, .subtabs, .no-print, .modal-backdrop, button, .foot, footer.site-footer { display: none !important; }
+      header { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .panel { box-shadow: none; border: 1px solid #ccc; }
     }
   </style>
 </head>
@@ -686,25 +394,25 @@
     <div class="brand">
       <div class="brand-left">
         <div class="logo-school-box">
-          <img src="logo-escola.png" alt="Logo CEM Dep. José Ribamar Elouf"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="logo-fallback-crest" style="display:none;">
+          <img id="logoEscolaImg" src="logo-escola.png" alt="Logo CEM Dep. José Ribamar Elouf"
+               onerror="this.style.display='none'; document.getElementById('logoFallbackCrest').style.display='flex';">
+          <div id="logoFallbackCrest" class="logo-fallback-crest" style="display:none;">
             <span>E</span>
             <small>ELOUF</small>
           </div>
         </div>
         <div class="brand-titles">
-          <span class="brand-eyebrow">Governo do Estado do Maranhão · Secretaria de Estado da Educação</span>
-          <strong>CENTRO EDUCA MAIS DEPUTADO JOSÉ RIBAMAR ELOUF</strong>
-          <small>Portal de Resultados Escolares · Ensino Médio Integral · Ano Letivo 2026</small>
+          <span id="brandEyebrow" class="brand-eyebrow">Governo do Estado do Maranhão · Secretaria de Estado da Educação</span>
+          <strong id="brandSchoolName">CENTRO EDUCA MAIS DEPUTADO JOSÉ RIBAMAR ELOUF</strong>
+          <small id="brandSubtitle">Portal de Resultados Escolares · Ensino Médio Integral · Ano Letivo 2026</small>
         </div>
       </div>
 
       <div class="brand-logos-right">
-        <img src="logo-educamais.png" alt="Centros Educa Mais"
+        <img id="logoEducaMaisImg" src="logo-educamais.png" alt="Centros Educa Mais"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='none';">
         <div class="logo-divider"></div>
-        <img src="logo-seduc.png" alt="SEDUC-MA / Governo do Maranhão"
+        <img id="logoSeducImg" src="logo-seduc.png" alt="SEDUC-MA / Governo do Maranhão"
              onerror="this.style.display='none'; document.getElementById('govFallbackBadge').style.display='flex';">
         <div id="govFallbackBadge" class="gov-badge-fallback" style="display:none;">
           <b>SEDUC-MA · URE TIMON</b>
@@ -1029,6 +737,7 @@
               <p class="intro" style="margin-bottom:0"><strong>Total aprovados</strong> soma aprovados diretos, aprovados na PF, aprovados pelo Conselho e aprovados com pendência (até 4 componentes).</p>
             </div>
             <div class="actions no-print">
+              <button type="button" class="btn-purple" style="margin-top:0" onclick="abrirModalAtaConselho()">GERAR ATA DO CONSELHO</button>
               <button type="button" style="margin-top:0" onclick="exportarResumoConselhoCSV()">EXPORTAR RESUMO (CSV)</button>
               <button type="button" style="margin-top:0;background:#586b7e" onclick="window.print()">IMPRIMIR RESULTADO</button>
             </div>
@@ -1063,7 +772,10 @@
               <h2>Estudantes e deliberação do Conselho de Classe</h2>
               <p class="intro" style="margin-bottom:0">Registre ou reverta aprovações deliberadas em Conselho de Classe. O status oficial e o histórico ficam gravados automaticamente.</p>
             </div>
-            <button type="button" class="no-print" style="margin-top:0;background:#586b7e" onclick="exportarEstudantesConselhoCSV()">EXPORTAR LISTA (CSV)</button>
+            <div class="actions no-print">
+              <button type="button" class="btn-purple" style="margin-top:0" onclick="abrirModalAtaConselho(true)">GERAR ATA DESTA TURMA</button>
+              <button type="button" style="margin-top:0;background:#586b7e" onclick="exportarEstudantesConselhoCSV()">EXPORTAR LISTA (CSV)</button>
+            </div>
           </div>
 
           <div class="no-print" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0">
@@ -1202,18 +914,81 @@
     </div>
   </div>
 
+  <div id="modalAtaConselho" class="modal-backdrop hidden no-print" onclick="if (event.target === this) fecharModalAtaConselho()">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="ataModalTitulo" style="max-width:680px;max-height:92vh;overflow-y:auto">
+      <h3 id="ataModalTitulo">Emitir Ata do Conselho de Classe Final</h3>
+      <p class="intro" style="margin-bottom:10px">Revise o texto de abertura e a lista de participantes para assinatura antes de gerar o comprovante para impressão ou PDF.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+        <div>
+          <label for="ataTurma" style="margin-top:6px">Abrangência / Turma</label>
+          <select id="ataTurma" onchange="atualizarCamposAtaModal(false)"></select>
+        </div>
+        <div>
+          <label for="ataNumero" style="margin-top:6px">Nº da Ata (opcional)</label>
+          <input id="ataNumero" maxlength="40" placeholder="Ex.: 01/2026">
+        </div>
+        <div>
+          <label for="ataData" style="margin-top:6px">Data da reunião</label>
+          <input id="ataData" type="date" onchange="atualizarTextoPadraoAta()">
+        </div>
+        <div>
+          <label for="ataHora" style="margin-top:6px">Horário</label>
+          <input id="ataHora" type="time" onchange="atualizarTextoPadraoAta()">
+        </div>
+      </div>
+
+      <label for="ataLocal">Local da reunião</label>
+      <input id="ataLocal" maxlength="180" value="Dependências da Unidade Escolar" oninput="atualizarTextoPadraoAta()">
+
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap">
+        <label for="ataTextoInicial" style="margin-bottom:4px">Texto inicial da ata</label>
+        <button type="button" class="btn-mini" style="background:#586b7e;margin-bottom:4px" onclick="atualizarTextoPadraoAta(true)">RESTAURAR TEXTO PADRÃO</button>
+      </div>
+      <textarea id="ataTextoInicial" rows="4" oninput="ataTextoEditadoManualmente = true"></textarea>
+
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <label for="ataParticipantes" style="margin-bottom:4px">Participantes para assinatura (um por linha: Nome — Cargo/Componente)</label>
+        <button type="button" class="btn-mini" style="background:#586b7e;margin-bottom:4px" onclick="preencherTodosParticipantesAta()">INCLUIR TODOS OS DOCENTES</button>
+      </div>
+      <textarea id="ataParticipantes" rows="6" placeholder="Ex.:&#10;NOME DO PROFESSOR — Matemática&#10;NOME DO GESTOR — Gestão Escolar"></textarea>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px;align-items:center">
+        <label style="display:flex;align-items:center;gap:8px;margin:0;text-transform:none;font-weight:600;cursor:pointer">
+          <input type="checkbox" id="ataIncluirResumo" checked style="width:auto">
+          Incluir quadro resumo quantitativo
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;margin:0;text-transform:none;font-weight:600;cursor:pointer">
+          <input type="checkbox" id="ataIncluirRetidos" checked style="width:auto">
+          Incluir quadro de retidos / em apuração
+        </label>
+        <div>
+          <label for="ataLinhasExtras" style="margin:0 0 4px">Linhas extras de assinatura</label>
+          <input id="ataLinhasExtras" type="number" min="0" max="15" value="2">
+        </div>
+      </div>
+
+      <div id="ataMsg" class="notice"></div>
+      <div class="actions" style="justify-content:flex-end">
+        <button type="button" style="background:#586b7e" onclick="fecharModalAtaConselho()">CANCELAR</button>
+        <button type="button" class="btn-purple" onclick="emitirAtaConselho()">EMITIR / IMPRIMIR ATA</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
         <strong id="footerSchoolName">Centro Educa Mais Deputado José Ribamar Elouf</strong><br>
         <span id="footerSchoolSubtitle">Unidade Regional de Educação de Timon (URE Timon) · Secretaria de Estado da Educação do Maranhão (SEDUC-MA)</span>
       </div>
-      <div>Portal Oficial de Resultados Escolares · Ano Letivo 2026</div>
+      <div id="footerAno">Portal Oficial de Resultados Escolares · Ano Letivo 2026</div>
     </div>
   </footer>
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycby7VOcIHSNvqJn3xuc0I6mHrj5kj3hXp0w7_a3pgdPmsyLj9qV92odqHx4M_rdSAIGD/exec';
+const TOKEN_KEY = 'elouf_token';
 
 if (typeof google === 'undefined' || !google.script || !google.script.run) {
   function criarRunner(onSuccess, onFailure) {
@@ -1228,7 +1003,7 @@ if (typeof google === 'undefined' || !google.script || !google.script.run) {
             body: JSON.stringify({
               acao: prop,
               args,
-              token: sessionStorage.getItem('elouf_token') || ''
+              token: sessionStorage.getItem(TOKEN_KEY) || ''
             })
           })
           .then(r => r.json())
@@ -1272,6 +1047,7 @@ function trocar(area) {
 
 function aviso(id, txt, tipo = 'error') {
   const e = document.getElementById(id);
+  if (!e) return;
   e.textContent = txt;
   e.className = 'notice ' + tipo + (id === 'gestaoMsg' || id === 'msgConselhoFinal' ? ' no-print' : '');
   e.style.display = 'block';
@@ -1322,7 +1098,6 @@ function consultar(ev) {
       const tbody = document.createElement('tbody');
       lista.forEach(c => {
         const tr = document.createElement('tr');
-
         const tdNome = document.createElement('td');
         tdNome.style.fontWeight = '600';
         tdNome.textContent = c.nome;
@@ -1390,7 +1165,7 @@ function preencherContextoProfessor(d) {
 }
 
 function iniciarProfessor() {
-  const token = sessionStorage.getItem('elouf_token');
+  const token = sessionStorage.getItem(TOKEN_KEY);
   if (!token) {
     document.getElementById('profLoginWrap').classList.remove('hidden');
     document.getElementById('profConteudo').classList.add('hidden');
@@ -1416,7 +1191,7 @@ function fazerLoginProfessor(ev) {
     btn.disabled = false;
     btn.textContent = 'ENTRAR';
     if (!d || !d.ok) { aviso('profStatus', d?.mensagem || 'Não foi possível entrar.'); return; }
-    sessionStorage.setItem('elouf_token', d.token);
+    sessionStorage.setItem(TOKEN_KEY, d.token);
     document.getElementById('loginSenha').value = '';
     preencherContextoProfessor(d);
   }).withFailureHandler(() => {
@@ -1427,7 +1202,7 @@ function fazerLoginProfessor(ev) {
 }
 
 function sairProfessor(silencioso) {
-  sessionStorage.removeItem('elouf_token');
+  sessionStorage.removeItem(TOKEN_KEY);
   contexto = null;
   alunos = [];
   document.getElementById('profConteudo').classList.add('hidden');
@@ -2180,7 +1955,7 @@ function exportarProvaFinalCSV() {
     x.statusPf === 'APROVADO_PF' ? 'Aprovado na PF' : x.statusPf === 'RETIDO_PF' ? 'Abaixo de 6,0 na PF' : 'Aguardando PF',
     x.professor
   ]));
-  baixarCSVElouf('Listagem_Prova_Final_por_Serie_e_Componente.csv', linhas);
+  baixarCSVPortal('Listagem_Prova_Final.csv', linhas);
   aviso('gestaoMsg', 'Listagem de prova final exportada com sucesso.', 'success');
 }
 
@@ -2528,7 +2303,7 @@ function exportarResumoConselhoCSV() {
     rt.aprovadoConselho, rt.aprovadoPendencia, rt.totalAprovados,
     rt.aguardandoPf, rt.retido, rt.emApuracao, rt.percentualAprovacao
   ]));
-  baixarCSVElouf('Conselho_Final_Resumo_por_Turma.csv', linhas);
+  baixarCSVPortal('Conselho_Final_Resumo_por_Turma.csv', linhas);
   aviso('msgConselhoFinal', 'Resumo do Conselho Final exportado com sucesso.', 'success');
 }
 
@@ -2556,8 +2331,375 @@ function exportarEstudantesConselhoCSV() {
       st.obsConselho || ''
     ]);
   });
-  baixarCSVElouf('Conselho_Final_Estudantes.csv', linhas);
+  baixarCSVPortal('Conselho_Final_Estudantes.csv', linhas);
   aviso('msgConselhoFinal', 'Lista de estudantes do Conselho Final exportada com sucesso.', 'success');
+}
+
+/* ============ ATA DO CONSELHO FINAL ============ */
+let ataTextoEditadoManualmente = false;
+
+function escapeHtmlAta(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatarDataExtensoAta(isoDate) {
+  const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '___ de ____________ de ______';
+  const [ano, mes, dia] = isoDate.split('-').map(Number);
+  return dia + ' de ' + (meses[mes - 1] || '') + ' de ' + ano;
+}
+
+function obterParticipantesPorTurmaAta(turmaSel) {
+  const d = window.dadosAcompanhamentoProfessores || {};
+  const mapa = new Map();
+
+  if (contexto && contexto.nome) {
+    mapa.set(contexto.nome.trim().toUpperCase(), contexto.nome.trim() + ' — Gestão Escolar');
+  }
+
+  const profs = d.progressoProfessores || [];
+  profs.forEach(p => {
+    const comps = (p.componentes || []).filter(c => turmaSel === 'TODAS' || c.turma === turmaSel);
+    if (!comps.length) return;
+    const nomesComps = [...new Set(comps.map(c => c.componente).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    const chave = String(p.professor || '').trim().toUpperCase();
+    if (!chave) return;
+    if (mapa.has(chave)) {
+      mapa.set(chave, String(p.professor).trim() + ' — Gestão / ' + nomesComps.join(', '));
+    } else {
+      mapa.set(chave, String(p.professor).trim() + ' — ' + nomesComps.join(', '));
+    }
+  });
+
+  return Array.from(mapa.values()).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+}
+
+function preencherTodosParticipantesAta() {
+  const d = window.dadosAcompanhamentoProfessores || {};
+  const mapa = new Map();
+
+  if (contexto && contexto.nome) {
+    mapa.set(contexto.nome.trim().toUpperCase(), contexto.nome.trim() + ' — Gestão Escolar');
+  }
+
+  (d.progressoProfessores || []).forEach(p => {
+    const comps = [...new Set((p.componentes || []).map(c => c.componente).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    const chave = String(p.professor || '').trim().toUpperCase();
+    if (chave) {
+      mapa.set(chave, String(p.professor).trim() + (comps.length ? ' — ' + comps.join(', ') : ' — Docente'));
+    }
+  });
+
+  (dadosAtribuicoesGestao?.professores || []).forEach(p => {
+    const chave = String(p.nome || '').trim().toUpperCase();
+    if (chave && !mapa.has(chave)) {
+      mapa.set(chave, String(p.nome).trim() + ' — Equipe Escolar');
+    }
+  });
+
+  document.getElementById('ataParticipantes').value = Array.from(mapa.values())
+    .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+    .join('\n');
+}
+
+function gerarTextoInicialPadraoAta() {
+  const d = window.dadosAcompanhamentoProfessores || {};
+  const escola = d.escola || document.getElementById('brandSchoolName')?.textContent || 'Unidade Escolar';
+  const ano = d.ano || '2026';
+  const turmaSel = document.getElementById('ataTurma').value || 'TODAS';
+  const dataIso = document.getElementById('ataData').value;
+  const horaVal = document.getElementById('ataHora').value || '10:00';
+  const horaFmt = horaVal.replace(':', 'h');
+  const local = (document.getElementById('ataLocal').value || 'dependências da Unidade Escolar').trim();
+
+  const escopo = turmaSel === 'TODAS'
+    ? 'todas as turmas da unidade escolar'
+    : 'a turma ' + turmaSel;
+
+  const dataTxt = formatarDataExtensoAta(dataIso);
+  return 'Em ' + dataTxt + ', às ' + horaFmt + ', nas ' + local + ', reuniram-se a equipe gestora, coordenação pedagógica e os professores da unidade escolar ' + escola + ' para a realização do Conselho de Classe Final referente ao ano letivo de ' + ano + ', com a finalidade de analisar o desempenho global, homologar os resultados das médias anuais e provas finais e deliberar sobre a progressão escolar dos estudantes de ' + escopo + '. Após análise criteriosa dos registros acadêmicos, deliberou-se e homologou-se o resultado final conforme relações a seguir.';
+}
+
+function atualizarTextoPadraoAta(forcar = false) {
+  if (forcar) ataTextoEditadoManualmente = false;
+  if (!ataTextoEditadoManualmente) {
+    document.getElementById('ataTextoInicial').value = gerarTextoInicialPadraoAta();
+  }
+}
+
+function atualizarCamposAtaModal(preservarTexto = false) {
+  const turmaSel = document.getElementById('ataTurma').value || 'TODAS';
+  if (!preservarTexto) atualizarTextoPadraoAta(false);
+  const listaPart = obterParticipantesPorTurmaAta(turmaSel);
+  document.getElementById('ataParticipantes').value = listaPart.join('\n');
+}
+
+function abrirModalAtaConselho(usarTurmaFiltrada = false) {
+  const d = window.dadosAcompanhamentoProfessores;
+  if (!d || !(d.conselhoEstudantes || []).length) {
+    aviso('msgConselhoFinal', 'Atualize o painel antes de gerar a Ata do Conselho Final.', 'info');
+    return;
+  }
+
+  const sel = document.getElementById('ataTurma');
+  sel.replaceChildren();
+  const opTodas = document.createElement('option');
+  opTodas.value = 'TODAS';
+  opTodas.textContent = 'Todas as turmas (Ata Geral)';
+  sel.appendChild(opTodas);
+
+  (d.conselhoTurmas || []).forEach(rt => {
+    const op = document.createElement('option');
+    op.value = rt.turma;
+    op.textContent = rt.turma + (rt.serie ? ' — ' + rt.serie : '');
+    sel.appendChild(op);
+  });
+
+  const filtroAtual = document.getElementById('filtroCfTurma')?.value || 'TODAS';
+  sel.value = (usarTurmaFiltrada && filtroAtual) ? filtroAtual : (filtroAtual || 'TODAS');
+
+  const agora = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('ataData').value = agora.getFullYear() + '-' + pad(agora.getMonth() + 1) + '-' + pad(agora.getDate());
+  document.getElementById('ataHora').value = pad(agora.getHours()) + ':' + pad(agora.getMinutes());
+  document.getElementById('ataMsg').style.display = 'none';
+
+  ataTextoEditadoManualmente = false;
+  atualizarCamposAtaModal(false);
+
+  document.getElementById('modalAtaConselho').classList.remove('hidden');
+}
+
+function fecharModalAtaConselho() {
+  document.getElementById('modalAtaConselho').classList.add('hidden');
+}
+
+function emitirAtaConselho() {
+  const d = window.dadosAcompanhamentoProfessores;
+  if (!d) return;
+
+  const turmaSel = document.getElementById('ataTurma').value || 'TODAS';
+  const numeroAta = (document.getElementById('ataNumero').value || '').trim();
+  const dataIso = document.getElementById('ataData').value;
+  const textoInicial = (document.getElementById('ataTextoInicial').value || '').trim();
+  const incluirResumo = document.getElementById('ataIncluirResumo').checked;
+  const incluirRetidos = document.getElementById('ataIncluirRetidos').checked;
+  const linhasExtras = Math.max(0, Math.min(15, Number(document.getElementById('ataLinhasExtras').value || 0)));
+
+  const participantes = (document.getElementById('ataParticipantes').value || '')
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(Boolean);
+
+  const todosEst = (d.conselhoEstudantes || []).filter(st => turmaSel === 'TODAS' || st.turma === turmaSel);
+  const turmasResumo = (d.conselhoTurmas || []).filter(rt => turmaSel === 'TODAS' || rt.turma === turmaSel);
+
+  const CATEGORIAS_APROVADO = new Set(['APROVADO_DIRETO', 'APROVADO_PF', 'APROVADO_CONSELHO', 'APROVADO_COM_PENDENCIA']);
+  const aprovados = todosEst.filter(st => CATEGORIAS_APROVADO.has(st.categoria));
+  const naoAprovados = todosEst.filter(st => !CATEGORIAS_APROVADO.has(st.categoria));
+
+  const escolaNome = d.escola || document.getElementById('brandSchoolName')?.textContent || 'Unidade Escolar';
+  const orgaoNome = document.getElementById('brandEyebrow')?.textContent || '';
+  const anoLetivo = d.ano || '2026';
+  const logoEl = document.getElementById('logoEscolaImg');
+  const logoSrc = (logoEl && logoEl.style.display !== 'none' && logoEl.src) ? logoEl.src : '';
+  const logoSeducEl = document.getElementById('logoSeducImg');
+  const logoSeducSrc = (logoSeducEl && logoSeducEl.style.display !== 'none' && logoSeducEl.src) ? logoSeducEl.src : '';
+
+  const labelMod = cat => ({
+    APROVADO_DIRETO: 'Aprovado direto',
+    APROVADO_PF: 'Aprovado na Prova Final',
+    APROVADO_CONSELHO: 'Aprovado pelo Conselho de Classe',
+    APROVADO_COM_PENDENCIA: 'Aprovado com pendência',
+    AGUARDANDO_PF: 'Aguardando Prova Final',
+    RETIDO: 'Retido',
+    EM_APURACAO: 'Em apuração'
+  }[cat] || cat);
+
+  const resumoDetalheEst = st => {
+    const partes = [];
+    if (st.decisaoConselho === 'SIM' && st.obsConselho) partes.push(st.obsConselho);
+    if (st.compsAprovPf && st.compsAprovPf.length) partes.push('PF: ' + st.compsAprovPf.join('; '));
+    if (st.compsPendentes && st.compsPendentes.length) partes.push('Pend.: ' + st.compsPendentes.join('; '));
+    if (st.compsAguardandoPf && st.compsAguardandoPf.length) partes.push('Aguard. PF: ' + st.compsAguardandoPf.join('; '));
+    return partes.join(' | ') || '—';
+  };
+
+  let htmlResumo = '';
+  if (incluirResumo && turmasResumo.length) {
+    const tot = { total: 0, direto: 0, pf: 0, conselho: 0, pend: 0, aprovados: 0, aguardPf: 0, retidos: 0, apuracao: 0 };
+    const linhasTurmas = turmasResumo.map(rt => {
+      tot.total += rt.total;
+      tot.direto += rt.aprovadoDireto;
+      tot.pf += rt.aprovadoPf;
+      tot.conselho += rt.aprovadoConselho;
+      tot.pend += rt.aprovadoPendencia;
+      tot.aprovados += rt.totalAprovados;
+      tot.aguardPf += rt.aguardandoPf;
+      tot.retidos += rt.retido;
+      tot.apuracao += rt.emApuracao;
+      return '<tr>' +
+        '<td><strong>' + escapeHtmlAta(rt.turma) + '</strong></td>' +
+        '<td class="c">' + rt.total + '</td>' +
+        '<td class="c">' + rt.aprovadoDireto + '</td>' +
+        '<td class="c">' + rt.aprovadoPf + '</td>' +
+        '<td class="c">' + rt.aprovadoConselho + '</td>' +
+        '<td class="c">' + rt.aprovadoPendencia + '</td>' +
+        '<td class="c"><strong>' + rt.totalAprovados + '</strong></td>' +
+        '<td class="c">' + rt.retido + '</td>' +
+        '<td class="c">' + rt.percentualAprovacao + '%</td>' +
+      '</tr>';
+    }).join('');
+
+    const pctGeral = tot.total ? Math.round(tot.aprovados / tot.total * 1000) / 10 : 0;
+    const linhaTotal = turmasResumo.length > 1
+      ? '<tr class="tot-row"><td>TOTAL GERAL</td><td class="c">' + tot.total + '</td><td class="c">' + tot.direto + '</td><td class="c">' + tot.pf + '</td><td class="c">' + tot.conselho + '</td><td class="c">' + tot.pend + '</td><td class="c">' + tot.aprovados + '</td><td class="c">' + tot.retidos + '</td><td class="c">' + pctGeral + '%</td></tr>'
+      : '';
+
+    htmlResumo = '<h3>1. Quadro Resumo Quantitativo</h3>' +
+      '<table><thead><tr><th>Turma</th><th class="c">Alunos</th><th class="c">Direto</th><th class="c">Na PF</th><th class="c">Conselho</th><th class="c">C/ Pend.</th><th class="c">Total Aprov.</th><th class="c">Retidos</th><th class="c">% Aprov.</th></tr></thead>' +
+      '<tbody>' + linhasTurmas + linhaTotal + '</tbody></table>';
+  }
+
+  const numSecAprov = incluirResumo ? '2' : '1';
+  const linhasAprovados = aprovados.length
+    ? aprovados.map((st, idx) =>
+        '<tr>' +
+          '<td class="c">' + (idx + 1) + '</td>' +
+          '<td><strong>' + escapeHtmlAta(st.estudante) + '</strong></td>' +
+          '<td class="c">' + escapeHtmlAta(st.turma) + '</td>' +
+          '<td>' + escapeHtmlAta(labelMod(st.categoria)) + '</td>' +
+          '<td class="obs">' + escapeHtmlAta(resumoDetalheEst(st)) + '</td>' +
+        '</tr>'
+      ).join('')
+    : '<tr><td colspan="5" class="c">Nenhum estudante aprovado registrado para este filtro.</td></tr>';
+
+  const htmlAprovados = '<h3>' + numSecAprov + '. Relação Nominal dos Estudantes Aprovados (' + aprovados.length + ')</h3>' +
+    '<table><thead><tr><th class="c" style="width:36px">Nº</th><th>Estudante</th><th class="c" style="width:115px">Turma</th><th style="width:165px">Resultado / Modalidade</th><th>Observações / Componentes</th></tr></thead>' +
+    '<tbody>' + linhasAprovados + '</tbody></table>';
+
+  let htmlRetidos = '';
+  if (incluirRetidos && naoAprovados.length) {
+    const numSecRet = incluirResumo ? '3' : '2';
+    const linhasRet = naoAprovados.map((st, idx) =>
+      '<tr>' +
+        '<td class="c">' + (idx + 1) + '</td>' +
+        '<td><strong>' + escapeHtmlAta(st.estudante) + '</strong></td>' +
+        '<td class="c">' + escapeHtmlAta(st.turma) + '</td>' +
+        '<td>' + escapeHtmlAta(labelMod(st.categoria)) + '</td>' +
+        '<td class="obs">' + escapeHtmlAta(resumoDetalheEst(st)) + '</td>' +
+      '</tr>'
+    ).join('');
+
+    htmlRetidos = '<h3>' + numSecRet + '. Estudantes Retidos / Aguardando PF / Em Apuração (' + naoAprovados.length + ')</h3>' +
+      '<table><thead><tr><th class="c" style="width:36px">Nº</th><th>Estudante</th><th class="c" style="width:115px">Turma</th><th style="width:165px">Situação</th><th>Observações / Componentes</th></tr></thead>' +
+      '<tbody>' + linhasRet + '</tbody></table>';
+  }
+
+  const blocosAssinatura = participantes.map(item => {
+    const partes = item.split(/\s+[—–-]\s+/);
+    const nome = partes[0] || item;
+    const cargo = partes.slice(1).join(' — ') || 'Participante / Docente';
+    return '<div class="sig-item">' +
+      '<div class="sig-line"></div>' +
+      '<div class="sig-name">' + escapeHtmlAta(nome) + '</div>' +
+      '<div class="sig-role">' + escapeHtmlAta(cargo) + '</div>' +
+    '</div>';
+  });
+
+  for (let i = 0; i < linhasExtras; i++) {
+    blocosAssinatura.push(
+      '<div class="sig-item">' +
+        '<div class="sig-line"></div>' +
+        '<div class="sig-name">________________________________________</div>' +
+        '<div class="sig-role">Nome legível / Cargo ou Componente Curricular</div>' +
+      '</div>'
+    );
+  }
+
+  const tituloAta = 'ATA DO CONSELHO DE CLASSE FINAL' + (numeroAta ? ' Nº ' + numeroAta : '');
+  const subtituloEscopo = turmaSel === 'TODAS' ? 'Consolidado Geral das Turmas' : 'Turma: ' + turmaSel;
+  const dataExtenso = formatarDataExtensoAta(dataIso);
+
+  const docHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">' +
+    '<title>' + escapeHtmlAta(tituloAta + ' — ' + escolaNome) + '</title>' +
+    '<style>' +
+      '@page { size: A4; margin: 16mm 15mm; }' +
+      '* { box-sizing: border-box; }' +
+      'body { margin: 0; font-family: "Inter", Arial, Helvetica, sans-serif; color: #162638; background: #eef2f6; font-size: 11.5px; line-height: 1.5; }' +
+      '.toolbar { position: sticky; top: 0; background: #0b2e59; color: #fff; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }' +
+      '.toolbar button { border: 0; border-radius: 6px; padding: 9px 16px; font-weight: 700; font-size: 12px; cursor: pointer; }' +
+      '.btn-print { background: #146c43; color: #fff; }' +
+      '.btn-close { background: #586b7e; color: #fff; }' +
+      '.sheet { max-width: 210mm; margin: 18px auto; background: #fff; padding: 18mm 16mm; box-shadow: 0 6px 24px rgba(0,0,0,0.12); }' +
+      '.doc-header { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid #0b2e59; padding-bottom: 10px; margin-bottom: 14px; }' +
+      '.doc-header img { width: 54px; height: 54px; object-fit: contain; }' +
+      '.doc-header-text { flex: 1; text-align: center; }' +
+      '.doc-orgao { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.7px; color: #475569; font-weight: 700; }' +
+      '.doc-escola { font-size: 14px; font-weight: 800; color: #0b2e59; margin-top: 2px; }' +
+      '.doc-title { font-size: 13px; font-weight: 800; color: #162638; margin-top: 6px; letter-spacing: 0.4px; }' +
+      '.doc-meta { font-size: 10.5px; color: #475569; margin-top: 2px; font-weight: 600; }' +
+      '.texto-ata { text-align: justify; text-indent: 24px; margin: 12px 0 16px; font-size: 11.5px; white-space: pre-line; }' +
+      'h3 { font-size: 11.5px; text-transform: uppercase; color: #0b2e59; margin: 16px 0 6px; border-left: 3px solid #0b2e59; padding-left: 8px; }' +
+      'table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 10.5px; }' +
+      'th, td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: left; vertical-align: top; }' +
+      'th { background: #f1f5f9; color: #0b2e59; font-weight: 700; text-transform: uppercase; font-size: 9.5px; }' +
+      'td.c, th.c { text-align: center; }' +
+      'td.obs { font-size: 9.5px; color: #334155; }' +
+      'tr.tot-row td { background: #f8fafc; font-weight: 800; }' +
+      '.encerramento { text-align: justify; margin: 18px 0 10px; font-size: 11.5px; }' +
+      '.local-data { text-align: right; font-weight: 600; margin: 8px 0 26px; font-size: 11px; }' +
+      '.sig-title { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #0b2e59; margin-bottom: 18px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }' +
+      '.sig-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 28px; }' +
+      '.sig-item { break-inside: avoid; page-break-inside: avoid; text-align: center; padding-top: 14px; }' +
+      '.sig-line { border-top: 1px solid #162638; margin-bottom: 4px; }' +
+      '.sig-name { font-size: 10px; font-weight: 700; color: #162638; }' +
+      '.sig-role { font-size: 9px; color: #475569; margin-top: 1px; }' +
+      '@media print { body { background: #fff; } .toolbar { display: none !important; } .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; } }' +
+    '</style></head><body>' +
+    '<div class="toolbar">' +
+      '<div><strong>Pré-visualização da Ata do Conselho Final</strong> — Use "Salvar como PDF" na janela de impressão se desejar arquivar.</div>' +
+      '<div style="display:flex;gap:8px">' +
+        '<button class="btn-print" onclick="window.print()">IMPRIMIR / SALVAR EM PDF</button>' +
+        '<button class="btn-close" onclick="window.close()">FECHAR</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="sheet">' +
+      '<div class="doc-header">' +
+        (logoSrc ? '<img src="' + escapeHtmlAta(logoSrc) + '" alt="Logo Escola">' : '') +
+        '<div class="doc-header-text">' +
+          (orgaoNome ? '<div class="doc-orgao">' + escapeHtmlAta(orgaoNome) + '</div>' : '') +
+          '<div class="doc-escola">' + escapeHtmlAta(escolaNome) + '</div>' +
+          '<div class="doc-title">' + escapeHtmlAta(tituloAta) + '</div>' +
+          '<div class="doc-meta">Ano Letivo ' + escapeHtmlAta(anoLetivo) + ' · ' + escapeHtmlAta(subtituloEscopo) + '</div>' +
+        '</div>' +
+        (logoSeducSrc ? '<img src="' + escapeHtmlAta(logoSeducSrc) + '" alt="Logo SEDUC-MA" style="width:auto;max-width:95px;height:42px">' : '') +
+      '</div>' +
+      '<div class="texto-ata">' + escapeHtmlAta(textoInicial) + '</div>' +
+      htmlResumo +
+      htmlAprovados +
+      htmlRetidos +
+      '<p class="encerramento">Nada mais havendo a tratar, encerrou-se a sessão do Conselho de Classe Final, lavrando-se a presente ata que, lida e achada conforme, vai assinada pelos participantes presentes.</p>' +
+      '<div class="local-data">' + escapeHtmlAta(escolaNome) + ', ' + escapeHtmlAta(dataExtenso) + '.</div>' +
+      '<div class="sig-title">Assinaturas dos Participantes (Professores e Equipe Gestora)</div>' +
+      '<div class="sig-grid">' + blocosAssinatura.join('') + '</div>' +
+    '</div>' +
+    '</body></html>';
+
+  const win = window.open('', '_blank', 'width=980,height=820');
+  if (!win) {
+    aviso('ataMsg', 'O navegador bloqueou a janela de impressão. Permita pop-ups para este site e clique novamente em EMITIR / IMPRIMIR ATA.');
+    return;
+  }
+  win.document.open();
+  win.document.write(docHtml);
+  win.document.close();
+  fecharModalAtaConselho();
 }
 /* ================================================== */
 
@@ -2808,20 +2950,21 @@ function salvarAtribuicaoPeloPainel() {
   }).withFailureHandler(e => aviso('atribuicaoGestaoMsg', e?.message || 'Falha ao salvar atribuição.')).salvarAtribuicaoGestao(email, turma, componente);
 }
 
-function baixarCSVElouf(nome, linhas) {
+function baixarCSVPortal(nome, linhas) {
+  const prefixo = 'Portal_Elouf_';
   const csv = linhas.map(l => l.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';')).join('\r\n');
   const blob = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = nome;
+  a.download = prefixo + nome;
   document.body.appendChild(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function obterProfessoresOrdenadosElouf() {
+function obterProfessoresOrdenadosPortal() {
   const dados = window.dadosAcompanhamentoProfessores;
   if (!dados) {
     aviso('gestaoMsg', 'Atualize o painel antes de exportar.', 'info');
@@ -2833,7 +2976,7 @@ function obterProfessoresOrdenadosElouf() {
 }
 
 function exportarResumoProfessores() {
-  const professores = obterProfessoresOrdenadosElouf();
+  const professores = obterProfessoresOrdenadosPortal();
   if (!professores) return;
   const linhas = [[
     'Professor', 'E-mail', 'Quantidade de turmas', 'Quantidade de componentes',
@@ -2845,12 +2988,12 @@ function exportarResumoProfessores() {
     p.lancamentosEsperados, p.mediasLancadas, p.mediasPendentes,
     p.provasFinaisLancadas, p.componentesSemLancamento, p.percentual
   ]));
-  baixarCSVElouf('Portal_Elouf_Resumo_por_Professor.csv', linhas);
+  baixarCSVPortal('Resumo_por_Professor.csv', linhas);
   aviso('gestaoMsg', 'Resumo por professor exportado. Abra o CSV no Excel.', 'success');
 }
 
 function exportarDetalhamentoProfessores() {
-  const professores = obterProfessoresOrdenadosElouf();
+  const professores = obterProfessoresOrdenadosPortal();
   if (!professores) return;
   const linhas = [[
     'Professor', 'E-mail', 'Turma', 'Componente', 'Estudantes',
@@ -2860,7 +3003,7 @@ function exportarDetalhamentoProfessores() {
     p.professor, p.email, c.turma, c.componente, c.estudantes,
     c.mediasLancadas, c.mediasPendentes, c.provasFinaisLancadas, c.percentual
   ])));
-  baixarCSVElouf('Portal_Elouf_Detalhamento_por_Componente.csv', linhas);
+  baixarCSVPortal('Detalhamento_por_Componente.csv', linhas);
   aviso('gestaoMsg', 'Detalhamento por componente exportado. Abra o CSV no Excel.', 'success');
 }
 
@@ -2877,7 +3020,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (p) p.addEventListener('toggle', () => { if (p.open && contexto?.ehGestor) carregarEstudantesGestao(); });
   const f = document.getElementById('filtroEstudantesGestao');
   if (f) f.addEventListener('keydown', e => { if (e.key === 'Enter') carregarEstudantesGestao(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharModalConselho(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { fecharModalConselho(); fecharModalAtaConselho(); } });
 });
 </script>
 </body>
