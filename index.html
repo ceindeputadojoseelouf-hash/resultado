@@ -22,10 +22,16 @@
       --card: #ffffff;
       --green: #146c43;
       --green-bg: #e8f5ee;
+      --teal: #0f5c52;
+      --teal-bg: #e6f4f1;
+      --purple: #4a2f8f;
+      --purple-bg: #eee8fd;
       --amber: #8f5b0c;
       --amber-bg: #fff6e5;
       --red: #9e222d;
       --red-bg: #fdeeee;
+      --slate: #475569;
+      --slate-bg: #f1f5f9;
     }
 
     * {
@@ -57,7 +63,7 @@
     }
 
     .brand {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -198,7 +204,7 @@
     }
 
     main {
-      max-width: 1040px;
+      max-width: 1080px;
       width: 100%;
       margin: 24px auto;
       padding: 0 16px;
@@ -286,6 +292,39 @@
       font-size: 11px;
       white-space: nowrap;
     }
+
+    .btn-purple {
+      background: var(--purple);
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      background: #3d247a;
+    }
+
+    .btn-danger {
+      background: var(--red);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #7d1922;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .b-green { background: var(--green-bg); color: var(--green); }
+    .b-blue { background: var(--blue-soft); color: var(--blue); }
+    .b-teal { background: var(--teal-bg); color: var(--teal); }
+    .b-purple { background: var(--purple-bg); color: var(--purple); }
+    .b-amber { background: var(--amber-bg); color: var(--amber); }
+    .b-red { background: var(--red-bg); color: var(--red); }
+    .b-slate { background: var(--slate-bg); color: var(--slate); }
 
     .panel {
       background: var(--card);
@@ -481,17 +520,18 @@
       width: 100%;
       border-collapse: collapse;
       margin-top: 12px;
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
     th, td {
       text-align: left;
-      padding: 11px 10px;
+      padding: 10px 8px;
       border-bottom: 1px solid var(--line);
+      vertical-align: middle;
     }
 
     th {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.4px;
@@ -502,6 +542,11 @@
 
     tbody tr:hover {
       background: #f9fbfd;
+    }
+
+    td.num, th.num {
+      text-align: center;
+      white-space: nowrap;
     }
 
     td input {
@@ -526,6 +571,16 @@
       white-space: nowrap;
     }
 
+    .detail-list {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .detail-list div + div {
+      margin-top: 3px;
+    }
+
     .foot {
       text-align: center;
       color: var(--muted);
@@ -533,6 +588,33 @@
       margin: 18px 0 0;
       padding-top: 12px;
       border-top: 1px dashed var(--line);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 35, 68, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 500px;
+      padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(8, 35, 68, 0.3);
+      border-top: 4px solid var(--purple);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--navy);
     }
 
     footer.site-footer {
@@ -545,7 +627,7 @@
     }
 
     .footer-inner {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -575,7 +657,7 @@
         font-size: 20px;
       }
       table {
-        font-size: 12.5px;
+        font-size: 12px;
       }
       th, td {
         padding: 8px 6px;
@@ -583,7 +665,7 @@
     }
 
     @media print {
-      .top-bar, .tabs, .subtabs, .no-print, button, .foot, footer.site-footer {
+      .top-bar, .tabs, .subtabs, .no-print, .modal-backdrop, button, .foot, footer.site-footer {
         display: none !important;
       }
       header {
@@ -718,15 +800,16 @@
           <h1>Painel de gestão</h1>
           <p class="intro" id="gestaoSubtitulo" style="margin-bottom:0">Acompanhamento dos resultados escolares.</p>
         </div>
-        <button style="margin-top:0" onclick="carregarPainelGestao()">ATUALIZAR PAINEL</button>
+        <button class="no-print" style="margin-top:0" onclick="carregarPainelGestao()">ATUALIZAR PAINEL</button>
       </div>
-      <div id="gestaoMsg" class="notice"></div>
+      <div id="gestaoMsg" class="notice no-print"></div>
 
       <div class="subtabs">
         <button type="button" id="subBtnVisao" class="active" onclick="trocarSubGestao('Visao')">Visão geral</button>
         <button type="button" id="subBtnTurmas" onclick="trocarSubGestao('Turmas')">Por turma</button>
         <button type="button" id="subBtnProfs" onclick="trocarSubGestao('Profs')">Por professor</button>
         <button type="button" id="subBtnProvaFinal" onclick="trocarSubGestao('ProvaFinal')">Prova final</button>
+        <button type="button" id="subBtnConselho" onclick="trocarSubGestao('Conselho')">Conselho final</button>
         <button type="button" id="subBtnCadastros" onclick="trocarSubGestao('Cadastros')">Cadastros e atribuições</button>
         <button type="button" id="subBtnAuditoria" onclick="trocarSubGestao('Auditoria')">Auditoria</button>
       </div>
@@ -935,7 +1018,98 @@
         </div>
       </div>
 
-      <!-- SUB-ABA 5: CADASTROS E ATRIBUIÇÕES -->
+      <!-- SUB-ABA 5: CONSELHO FINAL -->
+      <div id="gestaoSecConselho" class="gestao-subsec hidden">
+        <div id="resumoConselhoFinal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px"></div>
+
+        <div class="panel" style="box-shadow:none">
+          <div class="actions" style="justify-content:space-between;align-items:center">
+            <div>
+              <h2>Conselho final — resultado por turma</h2>
+              <p class="intro" style="margin-bottom:0"><strong>Total aprovados</strong> soma aprovados diretos, aprovados na PF, aprovados pelo Conselho e aprovados com pendência (até 4 componentes).</p>
+            </div>
+            <div class="actions no-print">
+              <button type="button" style="margin-top:0" onclick="exportarResumoConselhoCSV()">EXPORTAR RESUMO (CSV)</button>
+              <button type="button" style="margin-top:0;background:#586b7e" onclick="window.print()">IMPRIMIR RESULTADO</button>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;margin-top:8px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Turma</th>
+                  <th class="num">Alunos</th>
+                  <th class="num">Direto</th>
+                  <th class="num">Na PF</th>
+                  <th class="num">Conselho</th>
+                  <th class="num">C/ pend.</th>
+                  <th class="num">Total aprov.</th>
+                  <th class="num">Aguard. PF</th>
+                  <th class="num">Retidos</th>
+                  <th class="num">Apuração</th>
+                  <th class="num">% Aprov.</th>
+                  <th class="no-print">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaResumoConselhoTurma"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="boxEstudantesConselho" class="panel" style="box-shadow:none">
+          <div class="actions" style="justify-content:space-between;align-items:center">
+            <div>
+              <h2>Estudantes e deliberação do Conselho de Classe</h2>
+              <p class="intro" style="margin-bottom:0">Registre ou reverta aprovações deliberadas em Conselho de Classe. O status oficial e o histórico ficam gravados automaticamente.</p>
+            </div>
+            <button type="button" class="no-print" style="margin-top:0;background:#586b7e" onclick="exportarEstudantesConselhoCSV()">EXPORTAR LISTA (CSV)</button>
+          </div>
+
+          <div class="no-print" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0">
+            <div>
+              <label for="filtroCfTurma" style="margin-top:0">Turma</label>
+              <select id="filtroCfTurma" onchange="renderizarEstudantesConselho()"></select>
+            </div>
+            <div>
+              <label for="filtroCfSituacao" style="margin-top:0">Situação</label>
+              <select id="filtroCfSituacao" onchange="renderizarEstudantesConselho()">
+                <option value="TODOS">Todas as situações</option>
+                <option value="APROVADO_DIRETO">Aprovados diretos</option>
+                <option value="APROVADO_PF">Aprovados na prova final</option>
+                <option value="APROVADO_CONSELHO">Aprovados pelo Conselho</option>
+                <option value="APROVADO_COM_PENDENCIA">Aprovados com pendência</option>
+                <option value="RETIDO">Retidos</option>
+                <option value="AGUARDANDO_PF">Aguardando prova final</option>
+                <option value="EM_APURACAO">Em apuração</option>
+              </select>
+            </div>
+            <div>
+              <label for="filtroCfBusca" style="margin-top:0">Buscar estudante</label>
+              <input id="filtroCfBusca" placeholder="Digite o nome..." oninput="renderizarEstudantesConselho()">
+            </div>
+          </div>
+
+          <div id="msgConselhoFinal" class="notice no-print"></div>
+
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Estudante</th>
+                  <th>Turma</th>
+                  <th>Situação</th>
+                  <th>Detalhamento (componentes / ata)</th>
+                  <th class="no-print">Conselho de Classe</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaConselhoEstudantes"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-ABA 6: CADASTROS E ATRIBUIÇÕES -->
       <div id="gestaoSecCadastros" class="gestao-subsec hidden">
         <div class="panel" style="box-shadow:none">
           <h2>Gerenciar atribuições docentes</h2>
@@ -993,7 +1167,7 @@
         </details>
       </div>
 
-      <!-- SUB-ABA 6: AUDITORIA -->
+      <!-- SUB-ABA 7: AUDITORIA -->
       <div id="gestaoSecAuditoria" class="gestao-subsec hidden">
         <div class="panel" style="box-shadow:none">
           <h2>Últimas alterações de notas</h2>
@@ -1009,6 +1183,24 @@
       <p class="foot">Painel restrito à equipe gestora. Não exibe códigos SIAEP completos nem datas de nascimento.</p>
     </section>
   </main>
+
+  <div id="modalConselho" class="modal-backdrop hidden no-print" onclick="if (event.target === this) fecharModalConselho()">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mcTitulo">
+      <h3 id="mcTitulo">Registrar aprovação no Conselho de Classe</h3>
+      <div class="student" style="margin:12px 0;padding:12px 14px">
+        <strong id="mcNome" style="color:var(--navy);display:block;font-size:15px"></strong>
+        <span id="mcInfo" class="meta"></span>
+        <div id="mcPendencias" class="detail-list" style="margin-top:6px"></div>
+      </div>
+      <label for="mcObservacao" style="margin-top:8px">Observação / Referência da Ata (opcional)</label>
+      <textarea id="mcObservacao" rows="3" maxlength="500" placeholder="Ex.: Ata nº 04/2026 — Aprovado por deliberação do Conselho Final"></textarea>
+      <div id="mcMsg" class="notice"></div>
+      <div class="actions" style="justify-content:flex-end">
+        <button type="button" style="background:#586b7e" onclick="fecharModalConselho()">CANCELAR</button>
+        <button type="button" id="mcBtnConfirmar" class="btn-purple" onclick="confirmarDecisaoConselho()">CONFIRMAR</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="footer-inner">
@@ -1055,6 +1247,17 @@ if (typeof google === 'undefined' || !google.script || !google.script.run) {
 }
 
 let contexto = null, alunos = [];
+let conselhoModalState = null;
+
+const LABEL_CONSELHO = {
+  APROVADO_DIRETO: { texto: 'Aprovado direto', cls: 'b-green' },
+  APROVADO_PF: { texto: 'Aprovado na PF', cls: 'b-blue' },
+  APROVADO_CONSELHO: { texto: 'Aprov. Conselho', cls: 'b-purple' },
+  APROVADO_COM_PENDENCIA: { texto: 'Aprov. c/ pendência', cls: 'b-teal' },
+  AGUARDANDO_PF: { texto: 'Aguardando PF', cls: 'b-amber' },
+  RETIDO: { texto: 'Retido', cls: 'b-red' },
+  EM_APURACAO: { texto: 'Em apuração', cls: 'b-slate' }
+};
 
 function trocar(area) {
   document.getElementById('areaAluno').classList.toggle('hidden', area !== 'aluno');
@@ -1070,7 +1273,7 @@ function trocar(area) {
 function aviso(id, txt, tipo = 'error') {
   const e = document.getElementById(id);
   e.textContent = txt;
-  e.className = 'notice ' + tipo;
+  e.className = 'notice ' + tipo + (id === 'gestaoMsg' || id === 'msgConselhoFinal' ? ' no-print' : '');
   e.style.display = 'block';
 }
 
@@ -1139,13 +1342,7 @@ function consultar(ev) {
         const badge = document.createElement('span');
         const st = String(c.status || '').toUpperCase();
         badge.textContent = c.situacao;
-        badge.style.cssText = 'display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;' + (
-          st === 'APROVADO'
-            ? 'background:var(--green-bg);color:var(--green);'
-            : st === 'PENDENTE'
-              ? 'background:var(--red-bg);color:var(--red);'
-              : 'background:var(--amber-bg);color:var(--amber);'
-        );
+        badge.className = 'badge ' + (st === 'APROVADO' ? 'b-green' : st === 'PENDENTE' ? 'b-red' : 'b-amber');
         tdSit.appendChild(badge);
 
         tr.append(tdNome, tdMedia, tdPf, tdFinal, tdSit);
@@ -1635,7 +1832,7 @@ function validarImportacaoEstudantesUI() {
 }
 
 function trocarSubGestao(sec) {
-  ['Visao', 'Turmas', 'Profs', 'ProvaFinal', 'Cadastros', 'Auditoria'].forEach(nome => {
+  ['Visao', 'Turmas', 'Profs', 'ProvaFinal', 'Conselho', 'Cadastros', 'Auditoria'].forEach(nome => {
     document.getElementById('gestaoSec' + nome).classList.toggle('hidden', nome !== sec);
     document.getElementById('subBtn' + nome).classList.toggle('active', nome === sec);
   });
@@ -1941,13 +2138,7 @@ function renderizarListaProvaFinal() {
 
         const tdSit = document.createElement('td');
         const badge = document.createElement('span');
-        badge.style.cssText = 'display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;' + (
-          st.statusPf === 'APROVADO_PF'
-            ? 'background:var(--green-bg);color:var(--green);'
-            : st.statusPf === 'RETIDO_PF'
-              ? 'background:var(--red-bg);color:var(--red);'
-              : 'background:var(--amber-bg);color:var(--amber);'
-        );
+        badge.className = 'badge ' + (st.statusPf === 'APROVADO_PF' ? 'b-green' : st.statusPf === 'RETIDO_PF' ? 'b-red' : 'b-amber');
         badge.textContent = st.statusPf === 'APROVADO_PF'
           ? 'Aprovado na PF'
           : st.statusPf === 'RETIDO_PF'
@@ -1992,6 +2183,383 @@ function exportarProvaFinalCSV() {
   baixarCSVElouf('Listagem_Prova_Final_por_Serie_e_Componente.csv', linhas);
   aviso('gestaoMsg', 'Listagem de prova final exportada com sucesso.', 'success');
 }
+
+/* ================= CONSELHO FINAL ================= */
+function renderizarConselhoFinal(turmasResumo) {
+  const resumoCards = document.getElementById('resumoConselhoFinal');
+  const tbodyTurma = document.getElementById('tabelaResumoConselhoTurma');
+  const selTurma = document.getElementById('filtroCfTurma');
+  if (!resumoCards || !tbodyTurma || !selTurma) return;
+
+  const tot = {
+    total: 0, direto: 0, pf: 0, conselho: 0, pend: 0, aprovados: 0, aguardPf: 0, retidos: 0, apuracao: 0
+  };
+  turmasResumo.forEach(rt => {
+    tot.total += rt.total;
+    tot.direto += rt.aprovadoDireto;
+    tot.pf += rt.aprovadoPf;
+    tot.conselho += rt.aprovadoConselho;
+    tot.pend += rt.aprovadoPendencia;
+    tot.aprovados += rt.totalAprovados;
+    tot.aguardPf += rt.aguardandoPf;
+    tot.retidos += rt.retido;
+    tot.apuracao += rt.emApuracao;
+  });
+
+  resumoCards.replaceChildren();
+  [
+    ['Total estudantes', tot.total, ''],
+    ['Aprovados diretos', tot.direto, 'aprovado'],
+    ['Aprovados na PF', tot.pf, ''],
+    ['Aprov. Conselho', tot.conselho, ''],
+    ['Aprov. c/ pendência', tot.pend, ''],
+    ['Total aprovados', tot.aprovados, 'aprovado'],
+    ['Aguardando PF', tot.aguardPf, 'prova_final'],
+    ['Retidos', tot.retidos, 'retido']
+  ].forEach(([titulo, valor, cls]) => {
+    const card = document.createElement('div');
+    card.className = 'status' + (cls ? ' ' + cls : '');
+    card.style.margin = '0';
+    card.style.padding = '12px 14px';
+    const small = document.createElement('small');
+    small.textContent = titulo.toUpperCase();
+    const b = document.createElement('b');
+    b.style.fontSize = '20px';
+    b.textContent = valor;
+    card.append(small, b);
+    resumoCards.appendChild(card);
+  });
+
+  const turmaAnterior = selTurma.value;
+  tbodyTurma.replaceChildren();
+  selTurma.replaceChildren();
+
+  if (!turmasResumo.length) {
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = 12;
+    td.textContent = 'Nenhum dado disponível para o Conselho Final.';
+    tr.appendChild(td);
+    tbodyTurma.appendChild(tr);
+  } else {
+    turmasResumo.forEach(rt => {
+      const op = document.createElement('option');
+      op.value = rt.turma;
+      op.textContent = rt.turma + ' (' + rt.totalAprovados + '/' + rt.total + ' aprov.)';
+      selTurma.appendChild(op);
+
+      const tr = document.createElement('tr');
+      const tdTurma = document.createElement('td');
+      tdTurma.style.fontWeight = '700';
+      tdTurma.textContent = rt.turma;
+      tr.appendChild(tdTurma);
+
+      [rt.total, rt.aprovadoDireto, rt.aprovadoPf, rt.aprovadoConselho, rt.aprovadoPendencia, rt.totalAprovados, rt.aguardandoPf, rt.retido, rt.emApuracao]
+        .forEach((v, idx) => {
+          const td = document.createElement('td');
+          td.className = 'num';
+          if (idx === 5) { td.style.fontWeight = '800'; td.style.color = 'var(--green)'; }
+          if (idx === 7 && v > 0) { td.style.fontWeight = '700'; td.style.color = 'var(--red)'; }
+          td.textContent = v;
+          tr.appendChild(td);
+        });
+
+      const tdPct = document.createElement('td');
+      tdPct.className = 'num';
+      tdPct.style.fontWeight = '700';
+      tdPct.textContent = rt.percentualAprovacao + '%';
+      tr.appendChild(tdPct);
+
+      const tdAc = document.createElement('td');
+      tdAc.className = 'no-print';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-mini';
+      btn.textContent = 'VER ALUNOS';
+      btn.addEventListener('click', () => {
+        selTurma.value = rt.turma;
+        document.getElementById('filtroCfSituacao').value = 'TODOS';
+        document.getElementById('filtroCfBusca').value = '';
+        renderizarEstudantesConselho();
+        document.getElementById('boxEstudantesConselho').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      tdAc.appendChild(btn);
+      tr.appendChild(tdAc);
+      tbodyTurma.appendChild(tr);
+    });
+
+    const trTot = document.createElement('tr');
+    trTot.style.cssText = 'background:#f4f7fa;font-weight:800;';
+    const tdTotLbl = document.createElement('td');
+    tdTotLbl.textContent = 'TOTAL GERAL';
+    trTot.appendChild(tdTotLbl);
+    const pctGeral = tot.total ? Math.round(tot.aprovados / tot.total * 1000) / 10 : 0;
+    [tot.total, tot.direto, tot.pf, tot.conselho, tot.pend, tot.aprovados, tot.aguardPf, tot.retidos, tot.apuracao, pctGeral + '%']
+      .forEach(v => {
+        const td = document.createElement('td');
+        td.className = 'num';
+        td.textContent = v;
+        trTot.appendChild(td);
+      });
+    const tdEmpty = document.createElement('td');
+    tdEmpty.className = 'no-print';
+    trTot.appendChild(tdEmpty);
+    tbodyTurma.appendChild(trTot);
+  }
+
+  const opTodas = document.createElement('option');
+  opTodas.value = 'TODAS';
+  opTodas.textContent = 'Todas as turmas';
+  selTurma.appendChild(opTodas);
+
+  if (turmaAnterior && Array.from(selTurma.options).some(o => o.value === turmaAnterior)) {
+    selTurma.value = turmaAnterior;
+  } else if (turmasResumo.length) {
+    selTurma.selectedIndex = 0;
+  }
+
+  renderizarEstudantesConselho();
+}
+
+function obterEstudantesConselhoFiltrados() {
+  const lista = window.dadosAcompanhamentoProfessores?.conselhoEstudantes || [];
+  const turma = document.getElementById('filtroCfTurma').value;
+  const situacao = document.getElementById('filtroCfSituacao').value;
+  const termo = (document.getElementById('filtroCfBusca').value || '').trim().toLowerCase();
+
+  return lista.filter(st => {
+    if (turma && turma !== 'TODAS' && st.turma !== turma) return false;
+    if (situacao && situacao !== 'TODOS' && st.categoria !== situacao) return false;
+    if (termo && !st.estudante.toLowerCase().includes(termo)) return false;
+    return true;
+  });
+}
+
+function renderizarEstudantesConselho() {
+  const tbody = document.getElementById('tabelaConselhoEstudantes');
+  if (!tbody) return;
+  tbody.replaceChildren();
+
+  const lista = obterEstudantesConselhoFiltrados();
+  if (!lista.length) {
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = 5;
+    td.textContent = 'Nenhum estudante encontrado para o filtro selecionado.';
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  lista.forEach(st => {
+    const tr = document.createElement('tr');
+
+    const tdNome = document.createElement('td');
+    tdNome.style.fontWeight = '600';
+    tdNome.textContent = st.estudante;
+
+    const tdTurma = document.createElement('td');
+    tdTurma.style.whiteSpace = 'nowrap';
+    tdTurma.textContent = st.turma;
+
+    const tdSit = document.createElement('td');
+    const info = LABEL_CONSELHO[st.categoria] || { texto: st.categoria, cls: 'b-slate' };
+    const badge = document.createElement('span');
+    badge.className = 'badge ' + info.cls;
+    badge.textContent = info.texto + (st.parcial ? ' *' : '');
+    tdSit.appendChild(badge);
+    if (st.parcial) {
+      const sub = document.createElement('div');
+      sub.style.cssText = 'font-size:10.5px;color:var(--muted);margin-top:2px';
+      sub.textContent = st.lancados + '/' + st.esperados + ' comp. lançados';
+      tdSit.appendChild(sub);
+    }
+
+    const tdDet = document.createElement('td');
+    const det = document.createElement('div');
+    det.className = 'detail-list';
+
+    if (st.decisaoConselho === 'SIM') {
+      const d1 = document.createElement('div');
+      d1.style.color = 'var(--purple)';
+      d1.style.fontWeight = '600';
+      d1.textContent = st.obsConselho || 'Aprovação registrada pelo Conselho de Classe.';
+      det.appendChild(d1);
+    }
+    if (st.compsAprovPf && st.compsAprovPf.length) {
+      const dPf = document.createElement('div');
+      dPf.style.color = 'var(--blue)';
+      dPf.textContent = 'Aprovado na PF: ' + st.compsAprovPf.join('; ');
+      det.appendChild(dPf);
+    }
+    if (st.compsAguardandoPf && st.compsAguardandoPf.length) {
+      const dAg = document.createElement('div');
+      dAg.style.color = 'var(--amber)';
+      dAg.textContent = 'Aguardando PF: ' + st.compsAguardandoPf.join('; ');
+      det.appendChild(dAg);
+    }
+    if (st.compsPendentes && st.compsPendentes.length) {
+      const dPe = document.createElement('div');
+      dPe.style.color = 'var(--red)';
+      dPe.textContent = 'Abaixo de 6,0 pós-PF: ' + st.compsPendentes.join('; ');
+      det.appendChild(dPe);
+    }
+    if (!det.children.length) {
+      det.textContent = st.categoria === 'APROVADO_DIRETO' ? 'Aprovado por média em todos os componentes lançados.' : '—';
+    }
+    tdDet.appendChild(det);
+
+    const tdAc = document.createElement('td');
+    tdAc.className = 'no-print';
+    if (st.decisaoConselho === 'SIM') {
+      const btnRev = document.createElement('button');
+      btnRev.type = 'button';
+      btnRev.className = 'btn-mini btn-danger';
+      btnRev.textContent = 'REVERTER';
+      btnRev.addEventListener('click', () => abrirModalConselho(st, 'NAO'));
+      tdAc.appendChild(btnRev);
+    } else if (st.categoria !== 'APROVADO_DIRETO' && st.categoria !== 'APROVADO_PF') {
+      const btnAp = document.createElement('button');
+      btnAp.type = 'button';
+      btnAp.className = 'btn-mini btn-purple';
+      btnAp.textContent = 'APROVAR NO CONSELHO';
+      btnAp.addEventListener('click', () => abrirModalConselho(st, 'SIM'));
+      tdAc.appendChild(btnAp);
+    } else {
+      const spanOk = document.createElement('span');
+      spanOk.className = 'meta';
+      spanOk.textContent = '—';
+      tdAc.appendChild(spanOk);
+    }
+
+    tr.append(tdNome, tdTurma, tdSit, tdDet, tdAc);
+    tbody.appendChild(tr);
+  });
+}
+
+function abrirModalConselho(st, decisao) {
+  conselhoModalState = { codigo: st.codigo, estudante: st.estudante, decisao };
+  const isAprovar = decisao === 'SIM';
+  document.getElementById('mcTitulo').textContent = isAprovar
+    ? 'Registrar aprovação no Conselho de Classe'
+    : 'Reverter aprovação do Conselho de Classe';
+  document.getElementById('mcNome').textContent = st.estudante;
+  const infoLbl = LABEL_CONSELHO[st.categoria] ? LABEL_CONSELHO[st.categoria].texto : st.categoria;
+  document.getElementById('mcInfo').textContent = 'Turma: ' + st.turma + ' · Situação atual: ' + infoLbl;
+
+  const pendBox = document.getElementById('mcPendencias');
+  pendBox.replaceChildren();
+  if (st.compsPendentes && st.compsPendentes.length) {
+    const p = document.createElement('div');
+    p.style.color = 'var(--red)';
+    p.textContent = 'Abaixo de 6,0 pós-PF: ' + st.compsPendentes.join('; ');
+    pendBox.appendChild(p);
+  }
+  if (st.compsAguardandoPf && st.compsAguardandoPf.length) {
+    const p = document.createElement('div');
+    p.style.color = 'var(--amber)';
+    p.textContent = 'Aguardando PF: ' + st.compsAguardandoPf.join('; ');
+    pendBox.appendChild(p);
+  }
+
+  document.getElementById('mcObservacao').value = '';
+  document.getElementById('mcObservacao').placeholder = isAprovar
+    ? 'Ex.: Ata nº 04/2026 — Aprovado por deliberação do Conselho Final'
+    : 'Motivo da reversão (opcional)';
+  document.getElementById('mcMsg').style.display = 'none';
+
+  const btn = document.getElementById('mcBtnConfirmar');
+  btn.disabled = false;
+  btn.className = isAprovar ? 'btn-purple' : 'btn-danger';
+  btn.textContent = isAprovar ? 'CONFIRMAR APROVAÇÃO' : 'CONFIRMAR REVERSÃO';
+
+  document.getElementById('modalConselho').classList.remove('hidden');
+  document.getElementById('mcObservacao').focus();
+}
+
+function fecharModalConselho() {
+  conselhoModalState = null;
+  document.getElementById('modalConselho').classList.add('hidden');
+}
+
+function confirmarDecisaoConselho() {
+  if (!conselhoModalState) return;
+  const { codigo, decisao } = conselhoModalState;
+  const obs = document.getElementById('mcObservacao').value;
+  const btn = document.getElementById('mcBtnConfirmar');
+  btn.disabled = true;
+  btn.textContent = 'SALVANDO...';
+  document.getElementById('mcMsg').style.display = 'none';
+
+  google.script.run.withSuccessHandler(d => {
+    btn.disabled = false;
+    btn.textContent = decisao === 'SIM' ? 'CONFIRMAR APROVAÇÃO' : 'CONFIRMAR REVERSÃO';
+    if (!d || !d.ok) {
+      const m = document.getElementById('mcMsg');
+      m.textContent = d?.mensagem || 'Não foi possível registrar a decisão.';
+      m.className = 'notice error';
+      m.style.display = 'block';
+      return;
+    }
+    fecharModalConselho();
+    aviso('msgConselhoFinal', d.mensagem, 'success');
+    carregarPainelGestao();
+  }).withFailureHandler(e => {
+    btn.disabled = false;
+    btn.textContent = decisao === 'SIM' ? 'CONFIRMAR APROVAÇÃO' : 'CONFIRMAR REVERSÃO';
+    const m = document.getElementById('mcMsg');
+    m.textContent = e?.message || 'Falha ao comunicar com o servidor.';
+    m.className = 'notice error';
+    m.style.display = 'block';
+  }).registrarDecisaoConselhoGestao(codigo, decisao, obs);
+}
+
+function exportarResumoConselhoCSV() {
+  const lista = window.dadosAcompanhamentoProfessores?.conselhoTurmas || [];
+  if (!lista.length) {
+    aviso('msgConselhoFinal', 'Não há dados para exportar.', 'info');
+    return;
+  }
+  const linhas = [[
+    'Série', 'Turma', 'Estudantes', 'Aprovados Diretos', 'Aprovados na PF',
+    'Aprovados Conselho', 'Aprovados com Pendência', 'Total Aprovados',
+    'Aguardando PF', 'Retidos', 'Em Apuração', '% Aprovação'
+  ]];
+  lista.forEach(rt => linhas.push([
+    rt.serie, rt.turma, rt.total, rt.aprovadoDireto, rt.aprovadoPf,
+    rt.aprovadoConselho, rt.aprovadoPendencia, rt.totalAprovados,
+    rt.aguardandoPf, rt.retido, rt.emApuracao, rt.percentualAprovacao
+  ]));
+  baixarCSVElouf('Conselho_Final_Resumo_por_Turma.csv', linhas);
+  aviso('msgConselhoFinal', 'Resumo do Conselho Final exportado com sucesso.', 'success');
+}
+
+function exportarEstudantesConselhoCSV() {
+  const lista = obterEstudantesConselhoFiltrados();
+  if (!lista.length) {
+    aviso('msgConselhoFinal', 'Nenhum estudante para exportar com o filtro atual.', 'info');
+    return;
+  }
+  const linhas = [[
+    'Série', 'Turma', 'Estudante', 'Situação', 'Parcial',
+    'Aprovados na PF', 'Aguardando PF', 'Abaixo de 6,0 pós-PF', 'Observação Conselho'
+  ]];
+  lista.forEach(st => {
+    const info = LABEL_CONSELHO[st.categoria] ? LABEL_CONSELHO[st.categoria].texto : st.categoria;
+    linhas.push([
+      st.serie,
+      st.turma,
+      st.estudante,
+      info,
+      st.parcial ? 'SIM (' + st.lancados + '/' + st.esperados + ')' : 'NAO',
+      (st.compsAprovPf || []).join(' | '),
+      (st.compsAguardandoPf || []).join(' | '),
+      (st.compsPendentes || []).join(' | '),
+      st.obsConselho || ''
+    ]);
+  });
+  baixarCSVElouf('Conselho_Final_Estudantes.csv', linhas);
+  aviso('msgConselhoFinal', 'Lista de estudantes do Conselho Final exportada com sucesso.', 'success');
+}
+/* ================================================== */
 
 function carregarPainelGestao() {
   if (!contexto) { iniciarProfessor(); return; }
@@ -2164,6 +2732,7 @@ function carregarPainelGestao() {
 
     inicializarFiltrosProvaFinal(d.provaFinalLista || []);
     renderizarListaProvaFinal();
+    renderizarConselhoFinal(d.conselhoTurmas || []);
 
     aviso('gestaoMsg', 'Painel atualizado.', 'success');
     carregarRegistrosAcompanhamentoGestao();
@@ -2308,6 +2877,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (p) p.addEventListener('toggle', () => { if (p.open && contexto?.ehGestor) carregarEstudantesGestao(); });
   const f = document.getElementById('filtroEstudantesGestao');
   if (f) f.addEventListener('keydown', e => { if (e.key === 'Enter') carregarEstudantesGestao(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharModalConselho(); });
 });
 </script>
 </body>
