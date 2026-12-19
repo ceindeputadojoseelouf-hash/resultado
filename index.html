@@ -774,6 +774,7 @@
               <p class="intro" style="margin-bottom:0">Registre ou reverta aprovações deliberadas em Conselho de Classe. O status oficial e o histórico ficam gravados automaticamente.</p>
             </div>
             <div class="actions no-print">
+              <button type="button" style="margin-top:0;background:#146c43" onclick="abrirModalResumoProfessores(true)">RESUMO DESTA TURMA</button>
               <button type="button" class="btn-purple" style="margin-top:0" onclick="abrirModalAtaConselho(true)">GERAR ATA DESTA TURMA</button>
               <button type="button" style="margin-top:0;background:#586b7e" onclick="exportarEstudantesConselhoCSV()">EXPORTAR LISTA (CSV)</button>
             </div>
@@ -978,15 +979,30 @@
   </div>
 
   <div id="modalResumoProfessores" class="modal-backdrop hidden no-print" onclick="if (event.target === this) fecharModalResumoProfessores()">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="resProfTitulo" style="max-width:680px;max-height:92vh;overflow-y:auto;border-top-color:var(--green)">
-      <h3 id="resProfTitulo">Resumo do Resultado por Turma — Compartilhar com Professores</h3>
-      <p class="intro" style="margin-bottom:10px">Copie o texto pronto para o grupo do WhatsApp ou emita o boletim visual em PDF/impressão.</p>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="resProfTitulo" style="max-width:720px;max-height:92vh;overflow-y:auto;border-top-color:var(--green)">
+      <h3 id="resProfTitulo">Resultado por Estudante e Turma — Compartilhar com Professores</h3>
+      <p class="intro" style="margin-bottom:10px">Lista nominal de todos os estudantes com a respectiva situação final por turma, pronta para copiar no WhatsApp ou gerar em PDF/impressão.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px;align-items:end">
+        <div>
+          <label for="resProfTurma" style="margin-top:4px">Turma</label>
+          <select id="resProfTurma" onchange="gerarTextoResumoProfessores()"></select>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin:0 0 8px;text-transform:none;font-weight:600;cursor:pointer">
+          <input type="checkbox" id="resProfDetalhes" checked style="width:auto" onchange="gerarTextoResumoProfessores()">
+          Incluir componentes / detalhes
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;margin:0 0 8px;text-transform:none;font-weight:600;cursor:pointer">
+          <input type="checkbox" id="resProfQuebraPagina" checked style="width:auto">
+          1 turma por página no PDF
+        </label>
+      </div>
 
       <div style="display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap">
-        <label for="resumoProfTexto" style="margin-top:4px;margin-bottom:4px">Texto formatado para WhatsApp (editável)</label>
+        <label for="resumoProfTexto" style="margin-top:4px;margin-bottom:4px">Texto formatado por estudante para WhatsApp (editável)</label>
         <button type="button" class="btn-mini" style="background:#586b7e;margin-bottom:4px" onclick="gerarTextoResumoProfessores()">RESTAURAR TEXTO</button>
       </div>
-      <textarea id="resumoProfTexto" rows="13" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.45"></textarea>
+      <textarea id="resumoProfTexto" rows="14" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.45"></textarea>
 
       <div id="resProfMsg" class="notice"></div>
       <div class="actions" style="justify-content:flex-end">
@@ -2741,62 +2757,103 @@ function calcularTotaisConselho(turmasResumo) {
   return tot;
 }
 
+function obterMetaSituacaoResumo(cat) {
+  return {
+    APROVADO_DIRETO: { emoji: '✅', texto: 'Aprovado direto', cls: 'b-green' },
+    APROVADO_PF: { emoji: '📘', texto: 'Aprovado na PF', cls: 'b-blue' },
+    APROVADO_CONSELHO: { emoji: '🟣', texto: 'Aprovado no Conselho', cls: 'b-purple' },
+    APROVADO_COM_PENDENCIA: { emoji: '⚠️', texto: 'Aprovado com pendência', cls: 'b-teal' },
+    AGUARDANDO_PF: { emoji: '⏳', texto: 'Aguardando PF', cls: 'b-amber' },
+    RETIDO: { emoji: '❌', texto: 'Retido', cls: 'b-red' },
+    EM_APURACAO: { emoji: '📝', texto: 'Em apuração', cls: 'b-slate' }
+  }[cat] || { emoji: '•', texto: cat, cls: 'b-slate' };
+}
+
+function obterDetalheCurtoEstudanteResumo(st) {
+  const partes = [];
+  if (st.decisaoConselho === 'SIM' && st.obsConselho) partes.push(st.obsConselho);
+  if (st.compsAprovPf && st.compsAprovPf.length) partes.push('PF: ' + st.compsAprovPf.join('; '));
+  if (st.compsPendentes && st.compsPendentes.length) partes.push('Pend.: ' + st.compsPendentes.join('; '));
+  if (st.compsAguardandoPf && st.compsAguardandoPf.length) partes.push('Aguard. PF: ' + st.compsAguardandoPf.join('; '));
+  return partes.join(' | ');
+}
+
 function gerarTextoResumoProfessores() {
   const d = window.dadosAcompanhamentoProfessores;
   if (!d) return;
-  const turmasResumo = d.conselhoTurmas || [];
+  const turmaSel = document.getElementById('resProfTurma')?.value || 'TODAS';
+  const incluirDetalhes = document.getElementById('resProfDetalhes')?.checked !== false;
+
+  const turmasResumo = (d.conselhoTurmas || []).filter(rt => turmaSel === 'TODAS' || rt.turma === turmaSel);
+  const todosEst = (d.conselhoEstudantes || []).filter(st => turmaSel === 'TODAS' || st.turma === turmaSel);
   const tot = calcularTotaisConselho(turmasResumo);
+
   const escola = d.escola || document.getElementById('brandSchoolName')?.textContent || 'Centro Educa Mais Deputado José Ribamar Elouf';
   const ano = d.ano || '2026';
   const agora = new Date();
   const dataFmt = agora.toLocaleDateString('pt-BR') + ' às ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
   const linhas = [
-    '📊 *RESUMO DO RESULTADO FINAL POR TURMA*',
+    '📊 *RESULTADO FINAL POR ESTUDANTE*',
     '🏫 ' + escola,
-    '📅 Ano Letivo ' + ano + ' · Atualizado em ' + dataFmt,
+    '📅 Ano Letivo ' + ano + ' · ' + (turmaSel === 'TODAS' ? 'Todas as turmas' : 'Turma ' + turmaSel) + ' · ' + dataFmt,
     '',
-    '📌 *CONSOLIDADO GERAL (' + tot.total + ' estudantes)*',
-    '✅ Total de aprovados: *' + tot.aprovados + ' (' + tot.pctGeral + '%)*',
-    '   • Aprovados diretos: ' + tot.direto,
-    '   • Aprovados na Prova Final: ' + tot.pf,
-    '   • Aprovados no Conselho: ' + tot.conselho,
-    '   • Aprovados com pendência: ' + tot.pend,
-    '❌ Retidos: *' + tot.retidos + '*'
+    '📌 *RESUMO (' + tot.total + ' estudantes)*',
+    '✅ Aprovados: *' + tot.aprovados + ' (' + tot.pctGeral + '%)* (Direto: ' + tot.direto + ' · PF: ' + tot.pf + ' · Conselho: ' + tot.conselho + ' · C/ pend.: ' + tot.pend + ')',
+    '❌ Retidos: *' + tot.retidos + '*' + (tot.aguardPf > 0 ? ' · ⏳ Aguard. PF: ' + tot.aguardPf : '') + (tot.apuracao > 0 ? ' · 📝 Apuração: ' + tot.apuracao : '')
   ];
 
-  if (tot.aguardPf > 0) linhas.push('⏳ Aguardando Prova Final: ' + tot.aguardPf);
-  if (tot.apuracao > 0) linhas.push('📝 Em apuração: ' + tot.apuracao);
-
-  linhas.push('', '📋 *RESULTADO POR TURMA*');
+  const estPorTurma = new Map();
+  todosEst.forEach(st => {
+    if (!estPorTurma.has(st.turma)) estPorTurma.set(st.turma, []);
+    estPorTurma.get(st.turma).push(st);
+  });
 
   turmasResumo.forEach(rt => {
-    const detalhes = [
-      'Direto: ' + rt.aprovadoDireto,
-      'PF: ' + rt.aprovadoPf,
-      'Conselho: ' + rt.aprovadoConselho,
-      'Pend.: ' + rt.aprovadoPendencia,
-      'Retidos: ' + rt.retido
-    ];
-    if (rt.aguardandoPf > 0) detalhes.push('Aguard. PF: ' + rt.aguardandoPf);
-    if (rt.emApuracao > 0) detalhes.push('Apuração: ' + rt.emApuracao);
-
+    const alunosTurma = (estPorTurma.get(rt.turma) || []).slice().sort((a, b) => a.estudante.localeCompare(b.estudante, 'pt-BR'));
     linhas.push(
       '',
-      '🔹 *' + rt.turma + '* — ' + rt.total + ' alunos | Aprov.: *' + rt.totalAprovados + ' (' + rt.percentualAprovacao + '%)*',
-      '   ' + detalhes.join(' · ')
+      '━━━━━━━━━━━━━━━━━━━━',
+      '🔹 *TURMA ' + rt.turma + '* (' + rt.total + ' alunos · Aprov.: ' + rt.totalAprovados + '/' + rt.total + ' — ' + rt.percentualAprovacao + '%)',
+      '   Direto: ' + rt.aprovadoDireto + ' · PF: ' + rt.aprovadoPf + ' · Conselho: ' + rt.aprovadoConselho + ' · Pend.: ' + rt.aprovadoPendencia + ' · Retidos: ' + rt.retido + (rt.aguardandoPf > 0 ? ' · Aguard. PF: ' + rt.aguardandoPf : '') + (rt.emApuracao > 0 ? ' · Apuração: ' + rt.emApuracao : '')
     );
+
+    alunosTurma.forEach((st, idx) => {
+      const meta = obterMetaSituacaoResumo(st.categoria);
+      const detalhe = incluirDetalhes ? obterDetalheCurtoEstudanteResumo(st) : '';
+      const linhaEst = (idx + 1) + '. ' + st.estudante + ' — ' + meta.emoji + ' *' + meta.texto + '*' + (st.parcial ? ' (parcial)' : '');
+      linhas.push(linhaEst);
+      if (detalhe) linhas.push('    ↳ ' + detalhe);
+    });
   });
 
   document.getElementById('resumoProfTexto').value = linhas.join('\n');
 }
 
-function abrirModalResumoProfessores() {
+function abrirModalResumoProfessores(usarTurmaFiltrada = false) {
   const d = window.dadosAcompanhamentoProfessores;
   if (!d || !(d.conselhoTurmas || []).length) {
-    aviso('msgConselhoFinal', 'Atualize o painel antes de gerar o resumo por turma.', 'info');
+    aviso('msgConselhoFinal', 'Atualize o painel antes de gerar o resumo por estudante.', 'info');
     return;
   }
+
+  const sel = document.getElementById('resProfTurma');
+  sel.replaceChildren();
+  const opTodas = document.createElement('option');
+  opTodas.value = 'TODAS';
+  opTodas.textContent = 'Todas as turmas';
+  sel.appendChild(opTodas);
+
+  (d.conselhoTurmas || []).forEach(rt => {
+    const op = document.createElement('option');
+    op.value = rt.turma;
+    op.textContent = rt.turma + (rt.serie ? ' — ' + rt.serie : '') + ' (' + rt.total + ' alunos)';
+    sel.appendChild(op);
+  });
+
+  const filtroAtual = document.getElementById('filtroCfTurma')?.value || 'TODAS';
+  sel.value = (usarTurmaFiltrada && filtroAtual) ? filtroAtual : 'TODAS';
+
   gerarTextoResumoProfessores();
   document.getElementById('resProfMsg').style.display = 'none';
   document.getElementById('modalResumoProfessores').classList.remove('hidden');
@@ -2829,8 +2886,15 @@ function copiarResumoProfessores() {
 function imprimirResumoProfessores() {
   const d = window.dadosAcompanhamentoProfessores;
   if (!d) return;
-  const turmasResumo = d.conselhoTurmas || [];
+
+  const turmaSel = document.getElementById('resProfTurma')?.value || 'TODAS';
+  const incluirDetalhes = document.getElementById('resProfDetalhes')?.checked !== false;
+  const quebraPagina = document.getElementById('resProfQuebraPagina')?.checked !== false;
+
+  const turmasResumo = (d.conselhoTurmas || []).filter(rt => turmaSel === 'TODAS' || rt.turma === turmaSel);
+  const todosEst = (d.conselhoEstudantes || []).filter(st => turmaSel === 'TODAS' || st.turma === turmaSel);
   const tot = calcularTotaisConselho(turmasResumo);
+
   const escolaNome = d.escola || document.getElementById('brandSchoolName')?.textContent || 'Centro Educa Mais Deputado José Ribamar Elouf';
   const orgaoNome = document.getElementById('brandEyebrow')?.textContent || '';
   const anoLetivo = d.ano || '2026';
@@ -2842,66 +2906,101 @@ function imprimirResumoProfessores() {
   const logoSeducEl = document.getElementById('logoSeducImg');
   const logoSeducSrc = (logoSeducEl && logoSeducEl.style.display !== 'none' && logoSeducEl.src) ? logoSeducEl.src : '';
 
-  const linhasTabela = turmasResumo.map(rt => {
-    const pct = Math.min(100, Number(rt.percentualAprovacao || 0));
-    return '<tr>' +
-      '<td><strong>' + escapeHtmlAta(rt.turma) + '</strong>' + (rt.serie ? '<div class="sub">' + escapeHtmlAta(rt.serie) + '</div>' : '') + '</td>' +
-      '<td class="c">' + rt.total + '</td>' +
-      '<td class="c">' + rt.aprovadoDireto + '</td>' +
-      '<td class="c">' + rt.aprovadoPf + '</td>' +
-      '<td class="c">' + rt.aprovadoConselho + '</td>' +
-      '<td class="c">' + rt.aprovadoPendencia + '</td>' +
-      '<td class="c aprov"><strong>' + rt.totalAprovados + '</strong></td>' +
-      '<td class="c">' + rt.aguardandoPf + '</td>' +
-      '<td class="c' + (rt.retido > 0 ? ' ret' : '') + '">' + rt.retido + '</td>' +
-      '<td class="c">' + rt.emApuracao + '</td>' +
-      '<td class="c" style="min-width:110px">' +
-        '<div class="bar-wrap"><span class="bar"><i style="width:' + pct + '%"></i></span><strong>' + rt.percentualAprovacao + '%</strong></div>' +
-      '</td>' +
-    '</tr>';
+  const estPorTurma = new Map();
+  todosEst.forEach(st => {
+    if (!estPorTurma.has(st.turma)) estPorTurma.set(st.turma, []);
+    estPorTurma.get(st.turma).push(st);
+  });
+
+  const blocosTurmas = turmasResumo.map((rt, idxTurma) => {
+    const alunosTurma = (estPorTurma.get(rt.turma) || []).slice().sort((a, b) => a.estudante.localeCompare(b.estudante, 'pt-BR'));
+    const linhasAlunos = alunosTurma.map((st, i) => {
+      const meta = obterMetaSituacaoResumo(st.categoria);
+      const detalhe = incluirDetalhes ? obterDetalheCurtoEstudanteResumo(st) : '';
+      return '<tr>' +
+        '<td class="c">' + (i + 1) + '</td>' +
+        '<td><strong>' + escapeHtmlAta(st.estudante) + '</strong></td>' +
+        '<td class="c"><span class="badge ' + meta.cls + '">' + escapeHtmlAta(meta.texto + (st.parcial ? ' *' : '')) + '</span></td>' +
+        (incluirDetalhes ? '<td class="obs">' + escapeHtmlAta(detalhe || '—') + '</td>' : '') +
+      '</tr>';
+    }).join('');
+
+    const breakClass = (quebraPagina && idxTurma > 0) ? ' turma-bloco page-break' : ' turma-bloco';
+    return '<div class="' + breakClass + '">' +
+      '<div class="turma-head">' +
+        '<div><strong>TURMA ' + escapeHtmlAta(rt.turma) + '</strong>' + (rt.serie ? ' <span class="serie-tag">(' + escapeHtmlAta(rt.serie) + ')</span>' : '') + '</div>' +
+        '<div class="turma-stats">' +
+          'Alunos: <b>' + rt.total + '</b> · ' +
+          'Direto: <b>' + rt.aprovadoDireto + '</b> · ' +
+          'PF: <b>' + rt.aprovadoPf + '</b> · ' +
+          'Conselho: <b>' + rt.aprovadoConselho + '</b> · ' +
+          'Pend.: <b>' + rt.aprovadoPendencia + '</b> · ' +
+          'Aprov.: <b>' + rt.totalAprovados + ' (' + rt.percentualAprovacao + '%)</b> · ' +
+          'Retidos: <b>' + rt.retido + '</b>' +
+          (rt.aguardandoPf > 0 ? ' · Aguard. PF: <b>' + rt.aguardandoPf + '</b>' : '') +
+        '</div>' +
+      '</div>' +
+      '<table>' +
+        '<thead><tr>' +
+          '<th class="c" style="width:34px">Nº</th>' +
+          '<th>Estudante</th>' +
+          '<th class="c" style="width:155px">Situação Final</th>' +
+          (incluirDetalhes ? '<th>Observações / Componentes</th>' : '') +
+        '</tr></thead>' +
+        '<tbody>' + (linhasAlunos || '<tr><td colspan="' + (incluirDetalhes ? 4 : 3) + '" class="c">Nenhum estudante encontrado.</td></tr>') + '</tbody>' +
+      '</table>' +
+    '</div>';
   }).join('');
 
   const docHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">' +
-    '<title>Resumo por Turma — ' + escapeHtmlAta(escolaNome) + '</title>' +
+    '<title>Resultado por Estudante — ' + escapeHtmlAta(escolaNome) + '</title>' +
     '<style>' +
-      '@page { size: A4 landscape; margin: 14mm; }' +
+      '@page { size: A4 portrait; margin: 14mm 13mm; }' +
       '* { box-sizing: border-box; }' +
-      'body { margin: 0; font-family: "Inter", Arial, Helvetica, sans-serif; color: #162638; background: #eef2f6; font-size: 11.5px; line-height: 1.45; }' +
+      'body { margin: 0; font-family: "Inter", Arial, Helvetica, sans-serif; color: #162638; background: #eef2f6; font-size: 11px; line-height: 1.4; }' +
       '.toolbar { position: sticky; top: 0; background: #0b2e59; color: #fff; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; z-index: 10; }' +
       '.toolbar button { border: 0; border-radius: 6px; padding: 9px 16px; font-weight: 700; font-size: 12px; cursor: pointer; }' +
       '.btn-print { background: #146c43; color: #fff; }' +
       '.btn-close { background: #586b7e; color: #fff; }' +
-      '.sheet { max-width: 280mm; margin: 16px auto; background: #fff; padding: 14mm 15mm; box-shadow: 0 6px 24px rgba(0,0,0,0.12); }' +
-      '.doc-header { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid #0b2e59; padding-bottom: 10px; margin-bottom: 14px; }' +
-      '.doc-header img { width: 52px; height: 52px; object-fit: contain; }' +
+      '.sheet { max-width: 210mm; margin: 16px auto; background: #fff; padding: 14mm 13mm; box-shadow: 0 6px 24px rgba(0,0,0,0.12); }' +
+      '.doc-header { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid #0b2e59; padding-bottom: 10px; margin-bottom: 12px; }' +
+      '.doc-header img { width: 50px; height: 50px; object-fit: contain; }' +
       '.doc-header-text { flex: 1; text-align: center; }' +
-      '.doc-orgao { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.7px; color: #475569; font-weight: 700; }' +
-      '.doc-escola { font-size: 15px; font-weight: 800; color: #0b2e59; margin-top: 2px; }' +
-      '.doc-title { font-size: 13px; font-weight: 800; color: #162638; margin-top: 4px; }' +
-      '.doc-meta { font-size: 10.5px; color: #475569; margin-top: 2px; font-weight: 600; }' +
-      '.kpis { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 16px; }' +
-      '.kpi { border: 1px solid #d6e0ea; border-radius: 8px; padding: 9px 10px; background: #f8fafc; text-align: center; }' +
-      '.kpi small { display: block; font-size: 9px; font-weight: 700; color: #586b7e; text-transform: uppercase; letter-spacing: 0.4px; }' +
-      '.kpi b { display: block; font-size: 18px; font-weight: 800; color: #0b2e59; margin-top: 3px; }' +
+      '.doc-orgao { font-size: 9px; text-transform: uppercase; letter-spacing: 0.7px; color: #475569; font-weight: 700; }' +
+      '.doc-escola { font-size: 14px; font-weight: 800; color: #0b2e59; margin-top: 2px; }' +
+      '.doc-title { font-size: 12.5px; font-weight: 800; color: #162638; margin-top: 4px; }' +
+      '.doc-meta { font-size: 10px; color: #475569; margin-top: 2px; font-weight: 600; }' +
+      '.kpis { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }' +
+      '.kpi { border: 1px solid #d6e0ea; border-radius: 7px; padding: 7px 6px; background: #f8fafc; text-align: center; }' +
+      '.kpi small { display: block; font-size: 8px; font-weight: 700; color: #586b7e; text-transform: uppercase; }' +
+      '.kpi b { display: block; font-size: 14px; font-weight: 800; color: #0b2e59; margin-top: 2px; }' +
       '.kpi.ok { background: #e8f5ee; border-color: #b7dfc8; } .kpi.ok b { color: #146c43; }' +
       '.kpi.ret { background: #fdeeee; border-color: #f3c4c8; } .kpi.ret b { color: #9e222d; }' +
-      'table { width: 100%; border-collapse: collapse; font-size: 11px; }' +
-      'th, td { border: 1px solid #cbd5e1; padding: 7px 6px; text-align: left; vertical-align: middle; }' +
-      'th { background: #0b2e59; color: #fff; font-weight: 700; text-transform: uppercase; font-size: 9.5px; letter-spacing: 0.3px; }' +
+      '.turma-bloco { margin-top: 14px; }' +
+      '.page-break { page-break-before: always; break-before: page; }' +
+      '.turma-head { background: #0b2e59; color: #fff; padding: 8px 11px; border-radius: 6px 6px 0 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }' +
+      '.turma-head strong { font-size: 12px; }' +
+      '.serie-tag { font-size: 10.5px; opacity: 0.88; font-weight: 500; }' +
+      '.turma-stats { font-size: 9.5px; opacity: 0.95; }' +
+      'table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-bottom: 10px; }' +
+      'th, td { border: 1px solid #cbd5e1; padding: 4.5px 6px; text-align: left; vertical-align: middle; }' +
+      'th { background: #f1f5f9; color: #0b2e59; font-weight: 700; text-transform: uppercase; font-size: 9px; }' +
       'tbody tr:nth-child(even) { background: #f8fafc; }' +
       'td.c, th.c { text-align: center; }' +
-      'td.aprov { color: #146c43; background: #f0faf4; }' +
-      'td.ret { color: #9e222d; font-weight: 700; }' +
-      '.sub { font-size: 9.5px; color: #586b7e; font-weight: 500; }' +
-      'tr.tot-row td { background: #eaf1f8 !important; font-weight: 800; border-top: 2px solid #0b2e59; }' +
-      '.bar-wrap { display: flex; align-items: center; justify-content: center; gap: 6px; }' +
-      '.bar { width: 54px; height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; display: inline-block; }' +
-      '.bar i { display: block; height: 100%; background: #146c43; }' +
-      '.nota { margin-top: 10px; font-size: 10px; color: #475569; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }' +
+      'td.obs { font-size: 9.5px; color: #334155; }' +
+      '.badge { display: inline-block; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }' +
+      '.b-green { background: #e8f5ee; color: #146c43; }' +
+      '.b-blue { background: #eaf1f8; color: #14488a; }' +
+      '.b-purple { background: #eee8fd; color: #4a2f8f; }' +
+      '.b-teal { background: #e6f4f1; color: #0f5c52; }' +
+      '.b-amber { background: #fff6e5; color: #8f5b0c; }' +
+      '.b-red { background: #fdeeee; color: #9e222d; }' +
+      '.b-slate { background: #f1f5f9; color: #475569; }' +
+      '.nota { margin-top: 10px; font-size: 9.5px; color: #475569; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; border-top: 1px dashed #cbd5e1; padding-top: 8px; }' +
       '@media print { body { background: #fff; } .toolbar { display: none !important; } .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }' +
     '</style></head><body>' +
     '<div class="toolbar">' +
-      '<div><strong>Resumo Executivo por Turma (Professores)</strong> — Formato paisagem A4, ideal para salvar em PDF e enviar no grupo.</div>' +
+      '<div><strong>Resultado Nominal por Estudante e Turma</strong> — Clique em "Imprimir / Salvar em PDF" para compartilhar com os professores.</div>' +
       '<div style="display:flex;gap:8px">' +
         '<button class="btn-print" onclick="window.print()">IMPRIMIR / SALVAR EM PDF</button>' +
         '<button class="btn-close" onclick="window.close()">FECHAR</button>' +
@@ -2913,39 +3012,29 @@ function imprimirResumoProfessores() {
         '<div class="doc-header-text">' +
           (orgaoNome ? '<div class="doc-orgao">' + escapeHtmlAta(orgaoNome) + '</div>' : '') +
           '<div class="doc-escola">' + escapeHtmlAta(escolaNome) + '</div>' +
-          '<div class="doc-title">RESUMO DO RESULTADO FINAL POR TURMA</div>' +
-          '<div class="doc-meta">Ano Letivo ' + escapeHtmlAta(anoLetivo) + ' · Emitido em ' + escapeHtmlAta(dataFmt) + '</div>' +
+          '<div class="doc-title">RESULTADO FINAL POR ESTUDANTE E TURMA</div>' +
+          '<div class="doc-meta">Ano Letivo ' + escapeHtmlAta(anoLetivo) + ' · ' + escapeHtmlAta(turmaSel === 'TODAS' ? 'Todas as Turmas' : 'Turma ' + turmaSel) + ' · Emitido em ' + escapeHtmlAta(dataFmt) + '</div>' +
         '</div>' +
-        (logoSeducSrc ? '<img src="' + escapeHtmlAta(logoSeducSrc) + '" alt="Logo SEDUC-MA" style="width:auto;max-width:95px;height:42px">' : '') +
+        (logoSeducSrc ? '<img src="' + escapeHtmlAta(logoSeducSrc) + '" alt="Logo SEDUC-MA" style="width:auto;max-width:90px;height:40px">' : '') +
       '</div>' +
       '<div class="kpis">' +
         '<div class="kpi"><small>Estudantes</small><b>' + tot.total + '</b></div>' +
-        '<div class="kpi"><small>Aprov. Direto</small><b>' + tot.direto + '</b></div>' +
-        '<div class="kpi"><small>Aprov. na PF</small><b>' + tot.pf + '</b></div>' +
+        '<div class="kpi"><small>Direto</small><b>' + tot.direto + '</b></div>' +
+        '<div class="kpi"><small>Na PF</small><b>' + tot.pf + '</b></div>' +
         '<div class="kpi"><small>Conselho</small><b>' + tot.conselho + '</b></div>' +
         '<div class="kpi"><small>C/ Pendência</small><b>' + tot.pend + '</b></div>' +
-        '<div class="kpi ok"><small>Total Aprovados</small><b>' + tot.aprovados + ' (' + tot.pctGeral + '%)</b></div>' +
+        '<div class="kpi ok"><small>Total Aprov.</small><b>' + tot.aprovados + ' (' + tot.pctGeral + '%)</b></div>' +
         '<div class="kpi ret"><small>Retidos</small><b>' + tot.retidos + '</b></div>' +
       '</div>' +
-      '<table>' +
-        '<thead><tr>' +
-          '<th>Turma</th><th class="c">Alunos</th><th class="c">Direto</th><th class="c">Na PF</th><th class="c">Conselho</th><th class="c">C/ Pend.</th><th class="c">Total Aprov.</th><th class="c">Aguard. PF</th><th class="c">Retidos</th><th class="c">Apuração</th><th class="c">% Aprovação</th>' +
-        '</tr></thead>' +
-        '<tbody>' +
-          linhasTabela +
-          '<tr class="tot-row">' +
-            '<td>TOTAL GERAL</td><td class="c">' + tot.total + '</td><td class="c">' + tot.direto + '</td><td class="c">' + tot.pf + '</td><td class="c">' + tot.conselho + '</td><td class="c">' + tot.pend + '</td><td class="c aprov">' + tot.aprovados + '</td><td class="c">' + tot.aguardPf + '</td><td class="c' + (tot.retidos > 0 ? ' ret' : '') + '">' + tot.retidos + '</td><td class="c">' + tot.apuracao + '</td><td class="c">' + tot.pctGeral + '%</td>' +
-          '</tr>' +
-        '</tbody>' +
-      '</table>' +
+      blocosTurmas +
       '<div class="nota">' +
-        '<span><strong>Total Aprov.</strong> = Aprovados diretos + Aprovados na PF + Aprovados no Conselho + Aprovados com pendência (até 4 componentes).</span>' +
+        '<span><strong>Legenda:</strong> (*) Estudante ainda com componentes sem média lançada (prévia parcial).</span>' +
         '<span>Portal Oficial de Resultados Escolares</span>' +
       '</div>' +
     '</div>' +
     '</body></html>';
 
-  const win = window.open('', '_blank', 'width=1080,height=760');
+  const win = window.open('', '_blank', 'width=980,height=820');
   if (!win) {
     aviso('resProfMsg', 'O navegador bloqueou a janela de impressão. Permita pop-ups para este site e tente novamente.');
     return;
